@@ -41,6 +41,7 @@ export type DeploymentByVersion = {
   status: DeploymentStatus
   note?: string | null
   updatedAt: string
+  deployedAt?: string | null
   node: DyoNode
 }
 

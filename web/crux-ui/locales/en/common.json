@@ -42,6 +42,7 @@
   "icon": "Icon",
   "updatedAt": "Updated at",
   "createdAt": "Created at",
+  "deployedAt": "Deployed at",
   "createdByName": "Created by {{name}}",
   "date": "Date",
   "type": "Type",

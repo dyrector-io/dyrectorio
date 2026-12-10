@@ -33,10 +33,11 @@ export const installDagent = async (page: Page) => {
   await execAsync(curl, getInstallScriptExecSettings(), storeCmdOutput(installOutput))
 
   try {
+    console.info('[E2E] Agent install output:')
+    installOutput.forEach(it => console.info(it))
     await page.waitForSelector('div.bg-dyo-green')
   } catch (err) {
-    console.info('[E2E] Agent install failed, script output:')
-    installOutput.forEach(it => console.error(it))
+    console.error('[E2E] Agent install failed')
     throw err
   }
 
