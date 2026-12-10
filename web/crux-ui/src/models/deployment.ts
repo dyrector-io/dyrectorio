@@ -21,6 +21,7 @@ export type BasicDeployment = {
 export type Deployment = {
   id: string
   audit: Audit
+  deployedAt?: string
   prefix: string
   protected: boolean
   status: DeploymentStatus
