@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react'
+import { Dispatch, SetStateAction, useMemo, useState } from 'react'
 
 const setItemsError = () => {
   throw new Error('Can not set filter items, when data was explicitly provided.')
@@ -20,20 +20,16 @@ export type FilterConfig<Item, Filter> = {
 }
 
 export const useFilters = <Item, Filter>(options: UseFiltersOptions<Item, Filter>): FilterConfig<Item, Filter> => {
-  const filters = useRef(options.filters)
+  // filter functions are captured once, on mount
+  const [filters] = useState(options.filters)
 
   const [items, setItems] = useState(options.data ?? options.initialData)
   const [filter, setFilter] = useState<Filter>(options.initialFilter)
-  const [filtered, setFiltered] = useState(items)
 
-  useEffect(() => {
-    let newData = [...items]
-    filters.current.forEach(it => {
-      newData = it(newData, filter)
-    })
-
-    setFiltered(newData)
-  }, [items, filter, filters])
+  const filtered = useMemo(
+    () => filters.reduce((data, filterFunc) => filterFunc(data, filter), [...items]),
+    [items, filter, filters],
+  )
 
   return {
     items,

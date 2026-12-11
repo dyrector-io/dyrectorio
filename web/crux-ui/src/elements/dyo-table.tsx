@@ -1,7 +1,7 @@
 import Paginator, { PaginationSettings } from '@app/components/shared/paginator'
 import clsx from 'clsx'
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import DyoCheckbox from './dyo-checkbox'
 
 const defaultPagination: PaginationSettings = { pageNumber: 0, pageSize: 10 }
@@ -142,7 +142,6 @@ const DyoTable = <T,>(props: React.PropsWithChildren<DyoTableProps<T>>) => {
   }
 
   const [pagination, setPagination] = useState<PaginationSettings>({ pageNumber: 0, pageSize: 10 })
-  const [data, setData] = useState(propData)
   const [sort, setSort] = useState<SortState>(() => {
     const direction = initialSortDirection ?? 'asc'
     const sortColum = initialSortColumn != null ? initialSortColumn : columns.findIndex(it => it.sortable)
@@ -207,9 +206,13 @@ const DyoTable = <T,>(props: React.PropsWithChildren<DyoTableProps<T>>) => {
     }
   }
 
-  useEffect(() => {
-    const sorted = sort ? sortData(propData, sort) : propData
+  const data = useMemo(
+    () => (sort ? sortData(propData, sort) : propData),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [propData, sort],
+  )
 
+  useEffect(() => {
     if (propPagination === 'client' && pagination.pageNumber * pagination.pageSize >= propData.length) {
       setPagination({
         ...pagination,
@@ -217,10 +220,8 @@ const DyoTable = <T,>(props: React.PropsWithChildren<DyoTableProps<T>>) => {
       })
     }
 
-    setData(sorted)
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [propData, sort])
+  }, [propData])
 
   const pageItems =
     propPagination === 'client'
