@@ -1,5 +1,4 @@
 import clsx from 'clsx'
-import React from 'react'
 import { DyoLabel } from './dyo-label'
 import DyoMessage from './dyo-message'
 
@@ -12,7 +11,18 @@ export interface DyoTextAreaProps extends Omit<React.TextareaHTMLAttributes<HTML
 }
 
 const DyoTextArea = (props: DyoTextAreaProps) => {
-  const { label, message, messageType, grow, name, className, children, id, invalid, ...forwardedProps } = props
+  const {
+    label,
+    message,
+    messageType = 'error',
+    grow,
+    name,
+    className,
+    children,
+    id,
+    invalid,
+    ...forwardedProps
+  } = props
 
   const error = (message && messageType === 'error') || invalid
 
@@ -46,10 +56,3 @@ const DyoTextArea = (props: DyoTextAreaProps) => {
 export default DyoTextArea
 
 DyoTextArea.displayName = 'DyoTextArea'
-DyoTextArea.defaultProps = {
-  grow: false,
-  label: null,
-  message: null,
-  messageType: 'error',
-  invalid: false,
-}

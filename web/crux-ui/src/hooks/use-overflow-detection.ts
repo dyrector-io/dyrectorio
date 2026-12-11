@@ -1,12 +1,12 @@
-import { MutableRefObject, useEffect, useRef, useState } from 'react'
+import { RefObject, useEffect, useRef, useState } from 'react'
 
 type OverflowState = 'clear' | 'overflow'
 
-const useOverflowDetection = <T extends HTMLElement>(): [boolean, MutableRefObject<T>] => {
+const useOverflowDetection = <T extends HTMLElement>(): [boolean, RefObject<T>] => {
   const [overflow, setOverflow] = useState(false)
   const [state, setState] = useState<OverflowState>('clear')
   const [result, setResult] = useState(overflow)
-  const ref = useRef<T>()
+  const ref = useRef<T | null>(null)
 
   useEffect(() => {
     const element = ref.current

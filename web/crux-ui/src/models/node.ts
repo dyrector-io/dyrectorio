@@ -128,7 +128,7 @@ export type NodeEventMessage = {
 }
 
 export const WS_TYPE_WATCH_CONTAINERS_STATE = 'watch-containers-state'
-export type WatchContainerStatusMessage = {
+export type WatchContainerStateMessage = {
   prefix?: string
 }
 

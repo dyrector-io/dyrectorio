@@ -373,7 +373,9 @@ const CommonConfigSection = (props: CommonConfigSectionProps) => {
                     valuePlaceholder={t('common.path')}
                     items={item.volumes?.map(it => ({ id: it.id, key: it.name, value: it.path }))}
                     onChange={it => {
-                      const volumes = it.map(i => ({ id: i.id, name: i.key, path: i.value }) as InitContainerVolumeLink)
+                      const volumes = it.map(
+                        i => ({ id: i.id, name: i.key, path: i.value }) satisfies InitContainerVolumeLink,
+                      )
                       onPatch({ volumes })
                     }}
                     editorOptions={editorOptions}
@@ -956,11 +958,13 @@ const CommonConfigSection = (props: CommonConfigSectionProps) => {
             disabled={disabled}
             items={config.volumes}
             label={t('common.volumes')}
-            emptyItemFactory={() => ({
-              name: null,
-              path: null,
-              type: 'rwo' as VolumeType,
-            })}
+            emptyItemFactory={() =>
+              ({
+                name: null,
+                path: null,
+                type: 'rwo',
+              }) satisfies Omit<Volume, 'id'>
+            }
             findErrorMessage={index => findErrorStartsWith(fieldErrors, `volumes[${index}]`)}
             onPatch={it => onVolumesChanged(it)}
             onResetSection={resettableConfig.volumes ? () => onResetSection('volumes') : null}

@@ -208,7 +208,7 @@ export const useVersionState = (options: VersionStateOptions): [VerionState, Ver
     if (index < 0) {
       versionSock.send(WS_TYPE_GET_IMAGE, {
         id: message.imageId,
-      } as GetImageMessage)
+      } satisfies GetImageMessage)
       return
     }
 
@@ -259,12 +259,12 @@ export const useVersionState = (options: VersionStateOptions): [VerionState, Ver
     setAddSection('none')
     versionSock.send(WS_TYPE_ADD_IMAGES, {
       registryImages,
-    } as AddImagesMessage)
+    } satisfies AddImagesMessage)
   }
 
   const orderImages = (imgs: VersionImage[]) => {
     const ids = imgs.map(it => it.id)
-    versionSock.send(WS_TYPE_ORDER_IMAGES, ids as OrderImagesMessage)
+    versionSock.send(WS_TYPE_ORDER_IMAGES, ids satisfies OrderImagesMessage)
 
     const newImages = imgs.map((it, index) => ({
       ...it,
@@ -318,7 +318,7 @@ export const useVersionState = (options: VersionStateOptions): [VerionState, Ver
     versionSock.send(WS_TYPE_SET_IMAGE_TAG, {
       imageId: image.id,
       tag,
-    } as ImageTagMessage)
+    } satisfies ImageTagMessage)
   }
 
   const updateTagsToLatest = () => versionSock.send(WS_TYPE_UPDATE_IMAGE_TAGS_TO_LATEST, {})

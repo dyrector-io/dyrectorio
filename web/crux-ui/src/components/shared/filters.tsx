@@ -3,7 +3,6 @@ import { DyoHeading } from '@app/elements/dyo-heading'
 import { DyoInput } from '@app/elements/dyo-input'
 import clsx from 'clsx'
 import useTranslation from 'next-translate/useTranslation'
-import React from 'react'
 
 export interface FiltersProps {
   setTextFilter: (filter: string) => void

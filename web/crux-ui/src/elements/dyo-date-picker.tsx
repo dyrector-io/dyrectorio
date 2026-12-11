@@ -1,10 +1,12 @@
 import { getUserDateFormat } from '@app/utils'
 import useTranslation from 'next-translate/useTranslation'
 import { ForwardedRef, forwardRef } from 'react'
-import DatePicker, { ReactDatePickerProps } from 'react-datepicker'
+import DatePicker, { DatePickerProps } from 'react-datepicker'
 import { DyoInput } from './dyo-input'
 
-const DyoDatePicker = forwardRef((props: ReactDatePickerProps<never, boolean>, ref: ForwardedRef<DatePicker>) => {
+type DatePickerLocale = Exclude<DatePickerProps['locale'], string | undefined>
+
+const DyoDatePicker = forwardRef((props: DatePickerProps, ref: ForwardedRef<DatePicker>) => {
   const { className, ...rest } = props
 
   const { t } = useTranslation('common')
@@ -28,7 +30,7 @@ const DyoDatePicker = forwardRef((props: ReactDatePickerProps<never, boolean>, r
       firstWeekContainsDate: 4,
     },
     match: {}, // Date picker requires locale.match, but doesn't use it
-  } as Locale
+  } as unknown as DatePickerLocale
 
   return (
     <div className={className}>

@@ -60,7 +60,7 @@ const EditProjectCard = (props: EditProjectCardProps) => {
 
       const res = await (!editing
         ? sendForm('POST', routes.project.api.list(), body as CreateProject)
-        : sendForm('PUT', routes.project.api.details(project.id), body as UpdateProject))
+        : sendForm('PUT', routes.project.api.details(project.id), body satisfies UpdateProject))
 
       if (res.ok) {
         let result: Project
@@ -70,7 +70,7 @@ const EditProjectCard = (props: EditProjectCardProps) => {
         } else {
           result = {
             ...values,
-          } as Project
+          } satisfies Project
         }
 
         setProject(result)

@@ -43,7 +43,7 @@ const RecoveryPage = (props: RecoveryPageProps) => {
   const { t } = useTranslation('recovery')
   const router = useRouter()
 
-  const recaptcha = useRef<ReCAPTCHA>()
+  const recaptcha = useRef<ReCAPTCHA | null>(null)
 
   const [flow, setFlow] = useState(propsFlow)
   const [errors, setErrors] = useState<DyoErrorDto[]>([])

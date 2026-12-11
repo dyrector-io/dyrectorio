@@ -119,13 +119,10 @@ const DeploymentsPage = () => {
     [routes, handleApiError, filter],
   )
 
-  const [pagination, setPagination, refreshPage] = usePagination(
-    {
-      defaultSettings: defaultPagination,
-      fetchData,
-    },
-    [filter],
-  )
+  const [pagination, setPagination, refreshPage] = usePagination({
+    defaultSettings: defaultPagination,
+    fetchData,
+  })
 
   useEffect(() => {
     throttle(refreshPage)

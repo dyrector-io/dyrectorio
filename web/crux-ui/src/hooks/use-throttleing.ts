@@ -11,7 +11,7 @@ export const CANCEL_THROTTLE = () => {}
 
 export const useThrottling = (delay: number): Throttling => {
   const [action, setAction] = useState<ThrottledAction>()
-  const schedule = useRef<NodeJS.Timeout>()
+  const schedule = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
     if (!action) {

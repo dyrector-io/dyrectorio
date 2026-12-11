@@ -36,7 +36,7 @@ const orderImages = (images: VersionImage[]): VersionImage[] => {
 
 type VersionReorderImagesSectionProps = {
   images: VersionImage[]
-  saveRef: React.MutableRefObject<VoidFunction>
+  saveRef: React.RefObject<VoidFunction>
   onSave: (images: VersionImage[]) => void
 }
 

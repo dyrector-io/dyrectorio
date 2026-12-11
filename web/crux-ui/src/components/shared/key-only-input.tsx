@@ -11,7 +11,7 @@ import ConfigSectionLabel from '../container-configs/config-section-label'
 const EMPTY_KEY = {
   id: uuid(),
   key: '',
-} as UniqueKey
+} satisfies UniqueKey
 
 type KeyElement = UniqueKey & {
   message?: string

@@ -73,7 +73,7 @@ const EditVersionCard = (props: EditVersionCardProps) => {
         } else {
           result = {
             ...values,
-          } as EditableVersion
+          } satisfies EditableVersion
         }
 
         setVersion(result)

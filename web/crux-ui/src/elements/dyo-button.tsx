@@ -1,7 +1,6 @@
 import clsx from 'clsx'
 import Link from 'next/link'
 import { sendQAClickEvent } from 'quality-assurance'
-import React from 'react'
 
 export interface DyoButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'ref'> {
   heightClassName?: string

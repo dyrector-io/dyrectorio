@@ -84,6 +84,11 @@ export default defineConfig([
         ],
         'prettier/prettier': 'error',
         'react-hooks/rules-of-hooks': 'off',
+        // React Compiler rules enabled by eslint-config-airbnb-extended 3.3; existing code needs refactoring first
+        'react-hooks/immutability': 'warn', //investigate
+        'react-hooks/set-state-in-effect': 'warn', //investigate
+        'react-hooks/refs': 'warn', //investigate
+        'react-hooks/use-memo': 'warn', //investigate
         'react/function-component-definition': 'off',
         'react/prop-types': 'off',
         'react/react-in-jsx-scope': 'off',

@@ -59,12 +59,12 @@ const AddDeploymentCard = (props: AddDeploymentCardProps) => {
 
   const formik = useDyoFormik({
     initialValues: {
-      node: null as DyoNode,
+      node: null satisfies DyoNode,
       note: '',
       prefix: '',
       protected: false,
-      versionId: null as string,
-      project: null as Project,
+      versionId: null satisfies string,
+      project: null satisfies Project,
     },
     validationSchema: createFullDeploymentSchema,
     t,
@@ -194,7 +194,7 @@ const AddDeploymentCard = (props: AddDeploymentCardProps) => {
                     }}
                   />
                   {formik.errors.versionId && !formik.values.versionId && (
-                    <DyoMessage message={formik.errors.versionId} messageType="error" />
+                    <DyoMessage message={formik.errors.versionId as string} messageType="error" />
                   )}
                 </>
               )

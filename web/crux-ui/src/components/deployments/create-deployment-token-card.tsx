@@ -54,7 +54,7 @@ const CreateDeploymentTokenCard = (props: CreateDeploymentTokenCardProps) => {
     initialValues: {
       name: '',
       expirationInDays: EXPIRATION_VALUES[0],
-    } as CreateDeploymentToken,
+    } satisfies CreateDeploymentToken,
     onSubmit: async (values, { setFieldError }) => {
       const res = await sendForm('PUT', routes.deployment.api.token(deployment.id), values)
 

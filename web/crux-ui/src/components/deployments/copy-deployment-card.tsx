@@ -48,7 +48,7 @@ const CopyDeploymentCard = (props: CopyDeploymentCardProps) => {
       nodeId: deployment.node.id,
       prefix: deployment.version.type === 'incremental' ? deployment.prefix : `${deployment.prefix}-copy`,
       note: deployment.note,
-    } as CopyDeployment,
+    } satisfies CopyDeployment,
     validationSchema: copyDeploymentSchema,
     t,
     onSubmit: async (values, { setFieldError }) => {

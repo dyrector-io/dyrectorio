@@ -350,9 +350,8 @@ const ContainerConfigPage = (props: ContainerConfigPageProps) => {
 
     throttle(() => {
       sock.send(WS_TYPE_PATCH_CONFIG, {
-        id: resettableConfig.id,
         config: patch.current,
-      } as PatchConfigMessage)
+      } satisfies PatchConfigMessage)
 
       patch.current = {}
     })
@@ -379,9 +378,8 @@ const ContainerConfigPage = (props: ContainerConfigPageProps) => {
 
     throttle(CANCEL_THROTTLE)
     sock.send(WS_TYPE_PATCH_CONFIG, {
-      id: resettableConfig.id,
       resetSection: section,
-    } as PatchConfigMessage)
+    } satisfies PatchConfigMessage)
   }
 
   sock.on(WS_TYPE_CONFIG_UPDATED, (message: ConfigUpdatedMessage) => {

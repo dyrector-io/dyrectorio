@@ -272,7 +272,7 @@ class WebSocketClient {
         if (message.type === WS_TYPE_ERROR && this.errorHandler) {
           this.errorHandler(message.data as WsErrorMessage)
         } else if (type === WS_TYPE_SUBBED || type === WS_TYPE_UNSUBBED) {
-          this.onSubscriptionMessage(message as WsMessage<SubscriptionMessage>)
+          this.onSubscriptionMessage(message satisfies WsMessage<SubscriptionMessage>)
           return
         }
 

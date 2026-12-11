@@ -21,7 +21,7 @@ const DyoWrap = (props: DyoWrapProps) => {
     <div className={clsx('flex flex-wrap', className ?? 'mt-2 mb-4')}>
       {children.map((it, index) => (
         <div
-          key={`${key}-item-${index}`}
+          key={`${key as string}-item-${index}`}
           className={clsx('flex w-full', itemClassName ?? ['lg:w-1/2 py-2', index % 2 ? 'lg:pl-2' : 'lg:pr-2'])}
         >
           {it}

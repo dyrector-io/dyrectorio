@@ -1,7 +1,6 @@
 import { FormikSetFieldValue } from '@app/utils'
 import clsx from 'clsx'
 import { sendQAToggleEvent } from 'quality-assurance'
-import React from 'react'
 
 type DyoToggleLabelOptions = {
   checked: string

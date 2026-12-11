@@ -38,7 +38,7 @@ const InviteUserCard = (props: InviteUserCardProps) => {
     return defaultTranslator(t)(stringId, status, dto)
   })
 
-  const recaptcha = useRef<ReCAPTCHA>()
+  const recaptcha = useRef<ReCAPTCHA | null>(null)
   const formik = useDyoFormik({
     submit,
     initialValues: {

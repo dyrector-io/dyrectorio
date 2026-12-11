@@ -46,6 +46,8 @@ export type MultiInputStateOptions<T> = {
   onCompareValues?: EditorCompareFunction<T>
 }
 
+type ClientInputFocusMessage = Pick<InputFocusMessage, 'inputId'>
+
 type InternalState<T> = {
   editorIds: string[]
   focused: boolean
@@ -238,13 +240,13 @@ const useMultiInputState = <T>(options: MultiInputStateOptions<T>): [MultiInputS
 
       sock.send(WS_TYPE_FOCUS_INPUT, {
         inputId: id,
-      } as InputFocusMessage)
+      } satisfies ClientInputFocusMessage)
     }
 
     onBlur = () => {
       sock.send(WS_TYPE_BLUR_INPUT, {
         inputId: id,
-      } as InputFocusMessage)
+      } satisfies ClientInputFocusMessage)
 
       const newValue = onMergeValues(state.remote, state.local)
       dispatch(blurInput(me, newValue))

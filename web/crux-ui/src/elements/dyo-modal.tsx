@@ -2,7 +2,7 @@ import DyoButton from '@app/elements/dyo-button'
 import clsx from 'clsx'
 import useTranslation from 'next-translate/useTranslation'
 import { QA_DIALOG_LABEL_INFO, sendQADialogEvent, sendQAKeyEvent } from 'quality-assurance'
-import React, { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { DyoCard } from './dyo-card'
 import { DyoHeading } from './dyo-heading'
 

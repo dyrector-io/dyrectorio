@@ -47,7 +47,7 @@ const VerifyPage = (props: VerifyProps) => {
 
   const { flow: propsFlow, email, recaptchaSiteKey } = props
 
-  const recaptcha = useRef<ReCAPTCHA>()
+  const recaptcha = useRef<ReCAPTCHA | null>(null)
   const [flow, setFlow] = useState(propsFlow)
   const [errors, setErrors] = useState<DyoErrorDto[]>([])
   const [countdown, startCountdown] = useTimer(-1, recaptchaSiteKey ? () => recaptcha.current?.reset() : null)

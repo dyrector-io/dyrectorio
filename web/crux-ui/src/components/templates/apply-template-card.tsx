@@ -45,15 +45,16 @@ const ApplyTemplateCard = (props: ApplyTemplateCardProps) => {
     initialValues: {
       name: propsTemplate.name,
       description: propsTemplate.description,
-      type: 'versionless' as ProjectType,
+      type: 'versionless' satisfies ProjectType,
     },
     validationSchema: applyTemplateSchema,
     t,
     enableReinitialize: true,
     onSubmit: async (values, { setFieldError }) => {
       const body: CreateProjectFromTemplate = {
-        id: propsTemplate.id,
         ...values,
+        id: propsTemplate.id,
+        type: values.type as ProjectType,
         teamSlug: routes?.teamSlug,
       }
 

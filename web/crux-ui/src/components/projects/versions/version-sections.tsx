@@ -3,7 +3,7 @@ import useTeamRoutes from '@app/hooks/use-team-routes'
 import { ProjectDetails, VERSION_SECTIONS_STATE_VALUES } from '@app/models'
 import { parseStringUnionType } from '@app/utils'
 import { useRouter } from 'next/dist/client/router'
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import AddDeploymentToVersionCard from '../../deployments/add-deployment-to-version-card'
 import CopyDeploymentCard from '../../deployments/copy-deployment-card'
 import AddImagesCard from './images/add-images-card'
@@ -43,7 +43,7 @@ const VersionSections = (props: VersionSectionsProps) => {
     setTopBarContent(reactNode)
   }, [editors, setTopBarContent])
 
-  const saveImageOrderRef = useRef<VoidFunction>()
+  const saveImageOrderRef = useRef<VoidFunction | null>(null)
 
   const onDeploymentCreated = async (deploymentId: string) => await router.push(routes.deployment.details(deploymentId))
 

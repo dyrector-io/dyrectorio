@@ -2,11 +2,11 @@
   "compilerOptions": {
     "target": "es2018",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "baseUrl": "./",
     "paths": {
-      "@pages/*": ["src/pages/*"],
-      "@server/*": ["src/server/*"],
-      "@app/*": ["src/*"]
+      "@pages/*": ["./src/pages/*"],
+      "@server/*": ["./src/server/*"],
+      "@app/*": ["./src/*"],
+      "*": ["./*"]
     },
     "allowJs": true,
     "skipLibCheck": true,
@@ -15,12 +15,13 @@
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
-    "typeRoots": [ "./types", "./node_modules/@types"]
+    "typeRoots": [ "./types", "./node_modules/@types"],
+    "types": ["node", "jest", "yup"]
   },
   "exclude": ["node_modules", "types"],
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "types.d.ts"]

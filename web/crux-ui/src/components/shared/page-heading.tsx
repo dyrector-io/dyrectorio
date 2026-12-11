@@ -1,4 +1,3 @@
-import React from 'react'
 import Breadcrumb, { BreadcrumbLink } from './breadcrumb'
 
 export interface EditButtonsProps {

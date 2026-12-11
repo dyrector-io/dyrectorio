@@ -11,6 +11,8 @@ const testRegistryDetailsDto: RegistryDetails = {
   updatedAt: '2023-10-11',
   type: 'hub',
   imageNamePrefix: 'library',
+  imageUrlPrefix: '',
+  public: true,
 }
 
 describe('Registry Schema Validation', () => {

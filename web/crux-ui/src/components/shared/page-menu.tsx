@@ -6,7 +6,6 @@ import { ListRouteOptions } from '@app/routes'
 import clsx from 'clsx'
 import useTranslation from 'next-translate/useTranslation'
 import { QA_DIALOG_LABEL_DELETE_FROM_PAGE_MENU } from 'quality-assurance'
-import React from 'react'
 
 export type ListPageMenuTexts = {
   add?: string

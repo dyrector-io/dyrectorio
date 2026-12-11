@@ -107,7 +107,7 @@ export const useDeploy = (opts: UseDeployOptions): UseDeployAction => {
       selectedInstanceIds
         ? ({
             instances: selectedInstanceIds,
-          } as StartDeployment)
+          } satisfies StartDeployment)
         : null,
     )
 

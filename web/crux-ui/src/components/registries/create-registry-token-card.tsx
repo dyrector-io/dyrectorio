@@ -48,9 +48,9 @@ const CreateRegistryTokenCard = (props: CreateRegistryTokenCardProps) => {
     t,
     initialValues: {
       expirationInDays: EXPIRATION_VALUES[0],
-    } as CreateRegistryToken,
+    } satisfies CreateRegistryToken,
     onSubmit: async (values, { setFieldError }) => {
-      const res = await sendForm('PUT', routes.registry.api.token(registry.id), values as RegistryTokenCreated)
+      const res = await sendForm('PUT', routes.registry.api.token(registry.id), values)
 
       if (res.ok) {
         const json = await res.json()

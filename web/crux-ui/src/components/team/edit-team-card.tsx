@@ -81,7 +81,7 @@ const EditTeamCard = (props: EditTeamCardProps) => {
             ...team,
             name: values.name,
             slug: values.slug,
-          } as Team
+          } satisfies Team
         }
 
         setTeam(result)

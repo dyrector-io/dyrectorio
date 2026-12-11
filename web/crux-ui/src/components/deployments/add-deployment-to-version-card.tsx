@@ -60,7 +60,7 @@ const AddDeploymentToVersionCard = (props: AddDeploymentToVersionCardProps) => {
 
   const formik = useDyoFormik({
     initialValues: {
-      nodeId: null as string,
+      nodeId: null satisfies string,
       note: '',
       prefix: projectNameToDeploymentPrefix(projectName),
       protected: false,

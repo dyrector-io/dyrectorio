@@ -1,4 +1,4 @@
-import { ProjectType, WS_TYPE_PATCH_IMAGE } from '@app/models'
+import { ProjectType, WS_TYPE_PATCH_CONFIG } from '@app/models'
 import { Page, expect } from '@playwright/test'
 import { NGINX_TEST_IMAGE_WITH_TAG, TEAM_ROUTES, waitForURLExcept } from '../../utils/common'
 import { deployWithDagent } from '../../utils/node-helper'
@@ -149,7 +149,7 @@ test.describe('Versioned Project', () => {
         useParentConfig: false,
       },
     ]
-    const wsSent = wsPatchSent(ws, wsRoute, WS_TYPE_PATCH_IMAGE)
+    const wsSent = wsPatchSent(ws, wsRoute, WS_TYPE_PATCH_CONFIG)
     await jsonContainer.fill(JSON.stringify(configObject))
     await wsSent
 

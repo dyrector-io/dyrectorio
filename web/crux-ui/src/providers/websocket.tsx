@@ -3,13 +3,13 @@ import { isServerSide } from '@app/utils'
 import WebSocketClient from '@app/websockets/websocket-client'
 import useTranslation from 'next-translate/useTranslation'
 import { useRouter } from 'next/router'
-import React, { useState } from 'react'
+import { createContext, useState } from 'react'
 
 interface WebSocketContextInterface {
   client: WebSocketClient
 }
 
-export const WebSocketContext = React.createContext<WebSocketContextInterface>({ client: null })
+export const WebSocketContext = createContext<WebSocketContextInterface>({ client: null })
 
 export const WebSocketProvider = (props: React.PropsWithChildren) => {
   const { children } = props

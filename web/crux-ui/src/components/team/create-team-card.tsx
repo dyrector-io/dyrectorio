@@ -32,7 +32,7 @@ const CreateTeamCard = (props: CreateTeamCardProps) => {
     validationSchema: createTeamSchema,
     t,
     onSubmit: async (values, { setFieldError }) => {
-      const res = await sendForm('POST', API_TEAMS, values as CreateTeam)
+      const res = await sendForm('POST', API_TEAMS, values satisfies CreateTeam)
 
       if (res.ok) {
         const json = await res.json()

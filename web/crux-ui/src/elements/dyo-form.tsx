@@ -1,5 +1,3 @@
-import React from 'react'
-
 export type DyoFormProps = Omit<React.TextareaHTMLAttributes<HTMLFormElement>, 'ref'>
 
 const DyoForm = (props: DyoFormProps) => {

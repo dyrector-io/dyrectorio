@@ -22,7 +22,7 @@ const VersionViewTile = (props: VersionViewTileProps) => {
   const onDelete = (it: VersionImage) => {
     state.versionSock.send(WS_TYPE_DELETE_IMAGE, {
       imageId: it.id,
-    } as DeleteImageMessage)
+    } satisfies DeleteImageMessage)
   }
 
   return (
