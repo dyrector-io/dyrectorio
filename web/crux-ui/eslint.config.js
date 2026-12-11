@@ -4,7 +4,7 @@ import { includeIgnoreFile } from '@eslint/compat';
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import { configs, plugins } from 'eslint-config-airbnb-extended';
-import { rules as prettierConfigRules, rules } from 'eslint-config-prettier';
+import { rules as prettierConfigRules } from 'eslint-config-prettier';
 import prettierPlugin from 'eslint-plugin-prettier';
 
 const gitignorePath = path.resolve('.', '.gitignore');
@@ -84,8 +84,7 @@ export default defineConfig([
         ],
         'prettier/prettier': 'error',
         'react-hooks/rules-of-hooks': 'off',
-        // React Compiler rules enabled by eslint-config-airbnb-extended 3.3; existing code needs refactoring first
-        'react-hooks/immutability': 'warn', //investigate
+        'react-hooks/immutability': 'error',
         'react-hooks/set-state-in-effect': 'warn', //investigate
         'react-hooks/refs': 'warn', //investigate
         'react-hooks/use-memo': 'warn', //investigate

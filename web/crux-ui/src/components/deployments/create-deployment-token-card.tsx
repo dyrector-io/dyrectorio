@@ -37,10 +37,11 @@ const CreateDeploymentTokenCard = (props: CreateDeploymentTokenCardProps) => {
   const [token, setToken] = useState<DeploymentTokenCreated>(null)
 
   const onClose = () => {
-    delete token.curl
-    delete token.token
+    const createdToken = { ...token }
+    delete createdToken.curl
+    delete createdToken.token
 
-    onTokenCreated(token)
+    onTokenCreated(createdToken)
   }
 
   const onCopyCurl = () => writeToClipboard(t, token.curl)

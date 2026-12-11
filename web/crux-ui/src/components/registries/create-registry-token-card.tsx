@@ -34,10 +34,11 @@ const CreateRegistryTokenCard = (props: CreateRegistryTokenCardProps) => {
   const [token, setToken] = useState<RegistryTokenCreated>(null)
 
   const onClose = () => {
-    delete token.config
-    delete token.token
+    const createdToken = { ...token }
+    delete createdToken.config
+    delete createdToken.token
 
-    onTokenCreated(token)
+    onTokenCreated(createdToken)
   }
 
   const handleApiError = defaultApiErrorHandler(t)
