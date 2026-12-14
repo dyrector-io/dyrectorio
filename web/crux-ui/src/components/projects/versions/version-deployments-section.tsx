@@ -217,12 +217,22 @@ const VersionDeploymentsSection = (props: VersionDeploymentsSectionProps) => {
                 body={(it: DeploymentByVersion) => <DeploymentStatusTag className="w-fit m-auto" status={it.status} />}
               />
               <DyoColumn
-                header={t('common:date')}
+                header={t('common:updatedAt')}
+                className="w-2/12"
                 sortable
                 sortField="updatedAt"
                 sort={sortDate}
                 suppressHydrationWarning
                 body={(it: DeploymentByVersion) => utcDateToLocale(it.updatedAt)}
+              />
+              <DyoColumn
+                header={t('common:deployedAt')}
+                className="w-2/12"
+                sortable
+                sortField="deployedAt"
+                sort={sortDate}
+                suppressHydrationWarning
+                body={(it: DeploymentByVersion) => (it.deployedAt ? utcDateToLocale(it.deployedAt) : t('common:never'))}
               />
               <DyoColumn
                 header={t('common:actions')}

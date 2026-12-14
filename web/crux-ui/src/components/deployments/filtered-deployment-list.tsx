@@ -11,7 +11,7 @@ import DyoTable, { DyoColumn, sortDate, sortEnum, sortString } from '@app/elemen
 import { EnumFilter, TextFilter, enumFilterFor, textFilterFor, useFilters } from '@app/hooks/use-filters'
 import useTeamRoutes from '@app/hooks/use-team-routes'
 import { DEPLOYMENT_STATUS_VALUES, Deployment, DeploymentStatus } from '@app/models'
-import { auditToLocaleDate } from '@app/utils'
+import { auditToLocaleDate, utcDateToLocale } from '@app/utils'
 import useTranslation from 'next-translate/useTranslation'
 import { useRouter } from 'next/router'
 import { QA_MODAL_LABEL_DEPLOYMENT_NOTE } from 'quality-assurance'
@@ -73,7 +73,7 @@ const FilteredDeploymentList = (props: FilteredDeploymentListProps) => {
               <DyoColumn
                 header={t('common:project')}
                 body={(it: Deployment) => it.project.name}
-                className="w-3/12"
+                className="w-2/12"
                 sortable
                 sortField="project.name"
                 sort={sortString}
@@ -105,6 +105,16 @@ const FilteredDeploymentList = (props: FilteredDeploymentListProps) => {
                 sortable
                 sortField={it => it.audit.updatedAt ?? it.audit.createdAt}
                 sort={sortDate}
+              />
+
+              <DyoColumn
+                header={t('common:deployedAt')}
+                className="w-2/12"
+                suppressHydrationWarning
+                sortable
+                sortField="deployedAt"
+                sort={sortDate}
+                body={(it: Deployment) => (it.deployedAt ? utcDateToLocale(it.deployedAt) : t('common:never'))}
               />
 
               <DyoColumn

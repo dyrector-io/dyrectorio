@@ -92,6 +92,11 @@ export class DeploymentDto extends BasicDeploymentDto {
   @IsOptional()
   note?: string | null
 
+  @Type(() => Date)
+  @IsDate()
+  @IsOptional()
+  deployedAt?: Date | null
+
   @ValidateNested()
   project: BasicProjectDto
 
@@ -110,6 +115,11 @@ export class DeploymentWithBasicNodeDto extends BasicDeploymentDto {
   @Type(() => Date)
   @IsDate()
   updatedAt: Date
+
+  @Type(() => Date)
+  @IsDate()
+  @IsOptional()
+  deployedAt?: Date | null
 
   @ValidateNested()
   node: BasicNodeWithStatus

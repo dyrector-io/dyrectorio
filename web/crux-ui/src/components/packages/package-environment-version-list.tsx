@@ -101,7 +101,7 @@ const PackageEnvironmentVersionList = (props: PackageEnvironmentVersionListProps
           />
 
           <DyoColumn
-            header={t('deployed')}
+            header={t('common:deployedAt')}
             className="w-3/12"
             sortable
             sortField={deployedAtOf}

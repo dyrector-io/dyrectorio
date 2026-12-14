@@ -37,7 +37,7 @@ import {
   deploymentIsCopiable,
   deploymentIsDeletable,
 } from '@app/models'
-import { auditToLocaleDate, fetcher } from '@app/utils'
+import { auditToLocaleDate, fetcher, utcDateToLocale } from '@app/utils'
 import clsx from 'clsx'
 import useTranslation from 'next-translate/useTranslation'
 import { useRouter } from 'next/router'
@@ -275,9 +275,9 @@ const DeploymentsPage = () => {
           initialSortDirection="desc"
         >
           <DyoColumn header={t('common:project')} field="project.name" className="w-2/12" sortable sort={sortString} />
-          <DyoColumn header={t('common:version')} field="version.name" className="w-2/12" sortable sort={sortString} />
+          <DyoColumn header={t('common:version')} field="version.name" className="w-1/12" sortable sort={sortString} />
           <DyoColumn header={t('common:node')} field="node.name" className="w-2/12" sortable sort={sortString} />
-          <DyoColumn header={t('common:prefix')} field="prefix" className="w-2/12" sortable sort={sortString} />
+          <DyoColumn header={t('common:prefix')} field="prefix" className="w-1/12" sortable sort={sortString} />
           <DyoColumn
             header={t('common:updatedAt')}
             className="w-2/12"
@@ -286,6 +286,15 @@ const DeploymentsPage = () => {
             sortField={(it: Deployment) => it.audit.updatedAt ?? it.audit.createdAt}
             sort={sortDate}
             body={(it: Deployment) => auditToLocaleDate(it.audit)}
+          />
+          <DyoColumn
+            header={t('common:deployedAt')}
+            className="w-2/12"
+            suppressHydrationWarning
+            sortable
+            sortField="deployedAt"
+            sort={sortDate}
+            body={(it: Deployment) => (it.deployedAt ? utcDateToLocale(it.deployedAt) : t('common:never'))}
           />
           <DyoColumn
             header={t('common:status')}

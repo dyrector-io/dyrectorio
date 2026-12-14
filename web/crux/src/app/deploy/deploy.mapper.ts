@@ -145,6 +145,7 @@ export default class DeployMapper {
       protected: it.protected,
       status: this.statusToDto(it.status),
       updatedAt: it.updatedAt ?? it.createdAt,
+      deployedAt: it.deployedAt,
       node: this.nodeMapper.toBasicWithStatusDto(it.node, nodeStatus),
       audit: this.auditMapper.toDto(it),
     }
@@ -167,6 +168,7 @@ export default class DeployMapper {
       protected: it.protected,
       note: it.note,
       status: this.statusToDto(it.status),
+      deployedAt: it.deployedAt,
       audit: this.auditMapper.toDto(it),
       node: this.nodeMapper.toBasicDto(it.node),
       project: this.projectMapper.toBasicDto(it.version.project),

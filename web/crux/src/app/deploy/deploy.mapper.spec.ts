@@ -696,6 +696,7 @@ describe('DeployMapper', () => {
       note: 'deployment note',
       protected: false,
       status: 'in-progress',
+      deployedAt: null,
       audit: {
         createdAt: input.createdAt,
         updatedAt: input.updatedAt,
