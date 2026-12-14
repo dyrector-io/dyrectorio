@@ -1,23 +1,15 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
 
 function useInterval(onTick: VoidFunction, interval: number | null) {
-  const callback = useRef(onTick)
+  const callback = useEffectEvent(onTick)
   const timer = useRef<NodeJS.Timeout>(null)
 
-  if (onTick !== callback.current) {
-    callback.current = onTick
-  }
-
   useEffect(() => {
-    if (timer.current) {
-      clearInterval(timer.current)
+    if (typeof interval !== 'number') {
+      return undefined
     }
 
-    if (!interval && interval !== 0) {
-      return () => {}
-    }
-
-    timer.current = setInterval(() => callback.current(), interval)
+    timer.current = setInterval(() => callback(), interval)
 
     return () => clearInterval(timer.current)
   }, [interval])

@@ -7,8 +7,7 @@ const useWebSocket = (route: string, options?: WebSocketClientOptions): WebSocke
   const wsContext = useContext(WebSocketContext)
 
   const [readyState, setReadyState] = useState<number>(null)
-  const endpointRef = useRef(new WebSocketClientEndpoint(route))
-  const endpoint = endpointRef.current
+  const [endpoint] = useState(() => new WebSocketClientEndpoint(route))
 
   const destructCallback = useRef<VoidFunction>(() => {
     setReadyState(undefined)
