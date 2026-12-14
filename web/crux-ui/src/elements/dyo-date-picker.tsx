@@ -1,12 +1,11 @@
 import { getUserDateFormat } from '@app/utils'
 import useTranslation from 'next-translate/useTranslation'
-import { ForwardedRef, forwardRef } from 'react'
 import DatePicker, { DatePickerProps } from 'react-datepicker'
 import { DyoInput } from './dyo-input'
 
 type DatePickerLocale = Exclude<DatePickerProps['locale'], string | undefined>
 
-const DyoDatePicker = forwardRef((props: DatePickerProps, ref: ForwardedRef<DatePicker>) => {
+const DyoDatePicker = (props: DatePickerProps) => {
   const { className, ...rest } = props
 
   const { t } = useTranslation('common')
@@ -39,14 +38,11 @@ const DyoDatePicker = forwardRef((props: DatePickerProps, ref: ForwardedRef<Date
         closeOnScroll
         dateFormat={dateFormat}
         showPopperArrow={false}
-        ref={ref}
         customInput={<DyoInput grow className="w-full" />}
         {...rest}
       />
     </div>
   )
-})
-
-DyoDatePicker.displayName = 'DyoDatePicker'
+}
 
 export default DyoDatePicker

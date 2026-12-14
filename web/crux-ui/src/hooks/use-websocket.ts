@@ -28,14 +28,14 @@ const useWebSocket = (route: string, options?: WebSocketClientOptions): WebSocke
 
     if (!readyState) {
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      wsContext.client.register(endpointRef.current)
+      wsContext.client.register(endpoint)
     } else if (readyState === WebSocket.CLOSED) {
       destructCallback.current()
 
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      wsContext.client.register(endpointRef.current)
+      wsContext.client.register(endpoint)
     }
-  }, [wsContext, readyState])
+  }, [endpoint, wsContext, readyState])
 
   return endpoint
 }

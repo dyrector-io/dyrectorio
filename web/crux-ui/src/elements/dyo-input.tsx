@@ -1,12 +1,8 @@
 import clsx from 'clsx'
-import { ForwardedRef, forwardRef } from 'react'
 import { DyoLabel } from './dyo-label'
 import DyoMessage from './dyo-message'
 
 export type MessageType = 'error' | 'info'
-// The rule does not detect forwardRef components as functional ones, and React 19 ignores
-// defaultProps on function components. Defaults are set when destructuring the props below.
-/* eslint-disable react/require-default-props */
 export interface DyoInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   grow?: boolean
   fixedWidth?: string
@@ -18,9 +14,8 @@ export interface DyoInputProps extends React.InputHTMLAttributes<HTMLInputElemen
   invalid?: boolean
   inline?: boolean
 }
-/* eslint-enable react/require-default-props */
 
-export const DyoInput = forwardRef((props: DyoInputProps, ref: ForwardedRef<HTMLInputElement>) => {
+export const DyoInput = (props: DyoInputProps) => {
   const {
     label,
     labelClassName,
@@ -60,7 +55,6 @@ export const DyoInput = forwardRef((props: DyoInputProps, ref: ForwardedRef<HTML
           <input
             {...forwardedProps}
             name={name}
-            ref={ref}
             disabled={disabled}
             hidden={hidden}
             id={id ?? name}
@@ -89,4 +83,4 @@ export const DyoInput = forwardRef((props: DyoInputProps, ref: ForwardedRef<HTML
       ) : null}
     </>
   )
-})
+}

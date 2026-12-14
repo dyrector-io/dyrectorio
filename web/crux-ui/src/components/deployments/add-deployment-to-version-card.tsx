@@ -134,7 +134,7 @@ const AddDeploymentToVersionCard = (props: AddDeploymentToVersionCardProps) => {
             selection={nodes.find(it => it.id === formik.values.nodeId)}
             onSelectionChange={it => formik.setFieldValue('nodeId', it.id)}
           />
-          {!formik.errors.nodeId ? null : <DyoMessage message={formik.errors.nodeId} messageType="error" />}
+          {!formik.errors.nodeId ? null : <DyoMessage message={formik.errors.nodeId as string} messageType="error" />}
 
           <DyoInput
             className="max-w-lg"
