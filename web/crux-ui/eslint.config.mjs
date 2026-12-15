@@ -85,7 +85,7 @@ export default defineConfig([
         'prettier/prettier': 'error',
         'react-hooks/rules-of-hooks': 'off',
         'react-hooks/immutability': 'error',
-        'react-hooks/set-state-in-effect': 'off',
+        'react-hooks/set-state-in-effect': 'warn',
         'react-hooks/refs': 'error',
         'react-hooks/use-memo': 'error',
         'react/function-component-definition': 'off',
