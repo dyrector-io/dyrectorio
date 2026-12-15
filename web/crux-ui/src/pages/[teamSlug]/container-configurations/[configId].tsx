@@ -242,6 +242,7 @@ const ContainerConfigPage = (props: ContainerConfigPageProps) => {
     getConfigErrors(getMergedConfig(propsConfig, relations), getImageLabels(propsConfig, relations), t),
   )
   const [jsonError, setJsonError] = useState(jsonErrorOf(fieldErrors))
+  const [topBarContent, setTopBarContent] = useState<React.ReactNode>(null)
   const [saveState, setSaveState] = useState<WebSocketSaveState>(null)
 
   const [filters, setFilters] = useState<ContainerConfigKey[]>(configToFilters([], resettableConfig, fieldErrors))
@@ -275,16 +276,17 @@ const ContainerConfigPage = (props: ContainerConfigPageProps) => {
   const baseConfig = getBaseConfig(resettableConfig, relations)
   const config = getMergedConfig(resettableConfig, relations)
 
-  const topBarContent = useMemo(
-    () => (
+  useEffect(() => {
+    const reactNode = (
       <>
         {editorState.editors.map((it, index) => (
           <EditorBadge key={index} className="mr-2" editor={it} />
         ))}
       </>
-    ),
-    [editorState.editors],
-  )
+    )
+
+    setTopBarContent(reactNode)
+  }, [editorState.editors])
 
   const secretInfos = useMemo(
     () => secretInfosConcreteConfig(relations, resettableConfig, secrets?.keys),

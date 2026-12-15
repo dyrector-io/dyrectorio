@@ -42,7 +42,7 @@ import clsx from 'clsx'
 import useTranslation from 'next-translate/useTranslation'
 import { useRouter } from 'next/router'
 import { QA_DIALOG_LABEL_DELETE_DEPLOYMENT, QA_MODAL_LABEL_DEPLOYMENT_NOTE } from 'quality-assurance'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import useSWR from 'swr'
 
 const defaultPagination: PaginationSettings = { pageNumber: 0, pageSize: 10 }
@@ -68,16 +68,21 @@ const DeploymentsPage = () => {
     prefix: null,
   })
 
+  const [prefixes, setPrefixes] = useState<string[]>([])
+
   const { data: nodePrefixes, error: prefixFetchError } = useSWR<NodePrefixes[]>(routes.node.api.prefixes(), fetcher)
 
-  const prefixes = useMemo(() => {
+  useEffect(() => {
     if (!nodePrefixes) {
-      return []
+      setPrefixes([])
+    } else {
+      let pfxes = nodePrefixes
+      if (filter.node) {
+        pfxes = nodePrefixes.filter(it => it.id === filter.node.id)
+      }
+
+      setPrefixes(['', ...new Set(pfxes.flatMap(it => it.prefixes)).keys()])
     }
-
-    const pfxes = filter.node ? nodePrefixes.filter(it => it.id === filter.node.id) : nodePrefixes
-
-    return ['', ...new Set(pfxes.flatMap(it => it.prefixes)).keys()]
   }, [nodePrefixes, filter.node])
 
   const [creating, setCreating] = useState(false)
