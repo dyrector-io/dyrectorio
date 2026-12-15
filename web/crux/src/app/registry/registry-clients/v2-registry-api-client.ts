@@ -69,7 +69,8 @@ class RegistryV2ApiClient implements RegistryApiClient {
     }
 
     const json = (await res.json()) as { repositories: string }[]
-    const repositories = json.flatMap(it => it.repositories) as string[]
+
+    const repositories = json.filter(it => it.repositories).flatMap(it => it.repositories) as string[]
     return repositories.filter(it => it.includes(text))
   }
 
