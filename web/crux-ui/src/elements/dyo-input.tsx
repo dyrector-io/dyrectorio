@@ -1,5 +1,4 @@
 import clsx from 'clsx'
-import React, { ForwardedRef, forwardRef } from 'react'
 import { DyoLabel } from './dyo-label'
 import DyoMessage from './dyo-message'
 
@@ -16,12 +15,12 @@ export interface DyoInputProps extends React.InputHTMLAttributes<HTMLInputElemen
   inline?: boolean
 }
 
-export const DyoInput = forwardRef((props: DyoInputProps, ref: ForwardedRef<HTMLInputElement>) => {
+export const DyoInput = (props: DyoInputProps) => {
   const {
     label,
     labelClassName,
     message,
-    messageType,
+    messageType = 'error',
     grow,
     fixedWidth,
     name,
@@ -56,7 +55,6 @@ export const DyoInput = forwardRef((props: DyoInputProps, ref: ForwardedRef<HTML
           <input
             {...forwardedProps}
             name={name}
-            ref={ref}
             disabled={disabled}
             hidden={hidden}
             id={id ?? name}
@@ -85,17 +83,4 @@ export const DyoInput = forwardRef((props: DyoInputProps, ref: ForwardedRef<HTML
       ) : null}
     </>
   )
-})
-
-DyoInput.displayName = 'DyoInput'
-DyoInput.defaultProps = {
-  grow: null,
-  fixedWidth: null,
-  label: null,
-  labelClassName: null,
-  containerClassName: null,
-  message: null,
-  messageType: 'error',
-  invalid: false,
-  inline: false,
 }

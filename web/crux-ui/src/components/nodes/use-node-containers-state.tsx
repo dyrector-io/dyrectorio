@@ -4,7 +4,7 @@ import {
   Container,
   ContainersStateListMessage,
   Deployment,
-  WatchContainerStatusMessage,
+  WatchContainerStateMessage,
   WS_TYPE_CONTAINERS_STATE_LIST,
   WS_TYPE_WATCH_CONTAINERS_STATE,
 } from '@app/models'
@@ -19,8 +19,7 @@ const useNodeContainersState = (deployment: Pick<Deployment, 'id' | 'prefix' | '
     onOpen: () =>
       sock.send(WS_TYPE_WATCH_CONTAINERS_STATE, {
         prefix: deployment.prefix,
-        deploymentId: deployment.id,
-      } as WatchContainerStatusMessage),
+      } satisfies WatchContainerStateMessage),
   })
 
   sock.on(WS_TYPE_CONTAINERS_STATE_LIST, (message: ContainersStateListMessage) => {

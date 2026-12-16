@@ -3,7 +3,6 @@ import { DeploymentDetails } from '@app/models'
 import { auditToLocaleDate } from '@app/utils'
 import clsx from 'clsx'
 import useTranslation from 'next-translate/useTranslation'
-import React from 'react'
 import DeploymentStatusTag from './deployment-status-tag'
 
 interface DeploymentDetailsCardProps {

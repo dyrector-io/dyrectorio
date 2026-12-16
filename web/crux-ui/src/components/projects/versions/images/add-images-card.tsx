@@ -109,7 +109,7 @@ const AddImagesCard = (props: AddImagesCardProps) => {
       sock.send(WS_TYPE_FIND_IMAGE, {
         registryId: reg.id,
         filter,
-      } as FindImageMessage)
+      } satisfies FindImageMessage)
     }
 
     setSearching(true)

@@ -36,7 +36,7 @@ const CreateTokenCard = (props: CreateTokenCardProps) => {
     initialValues: {
       name: '',
       expirationInDays: EXPIRATION_VALUES[0],
-    } as GenerateToken,
+    } satisfies GenerateToken,
     onSubmit: async (values, { setFieldError }) => {
       const res = await sendForm('POST', API_TOKENS, values)
 

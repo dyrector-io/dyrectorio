@@ -1,6 +1,6 @@
 import DyoButton from '@app/elements/dyo-button'
 import useTranslation from 'next-translate/useTranslation'
-import React from 'react'
+import { useRef } from 'react'
 import { DyoLabel } from './dyo-label'
 
 export interface DyoFileUploadProps {
@@ -16,7 +16,7 @@ export const DyoFileUploadInput = (props: DyoFileUploadProps) => {
 
   const { t } = useTranslation('common')
 
-  const hiddenFileInput = React.useRef(null)
+  const hiddenFileInput = useRef(null)
 
   const handleClick = () => {
     hiddenFileInput.current.click()

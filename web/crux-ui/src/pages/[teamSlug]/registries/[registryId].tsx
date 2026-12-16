@@ -86,7 +86,7 @@ const RegistryDetailsPage = (props: RegistryDetailsPageProps) => {
     sock.send(WS_TYPE_FIND_IMAGE, {
       registryId: registry.id,
       filter: '',
-    } as FindImageMessage)
+    } satisfies FindImageMessage)
 
     setLoading(true)
   }, [registry.type, registry.id, sock])

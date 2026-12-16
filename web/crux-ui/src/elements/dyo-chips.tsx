@@ -47,7 +47,7 @@ const DyoChips = <T,>(props: DyoChipsProps<T>) => {
 
         return (
           <button
-            key={`${key}-${index}`}
+            key={`${key as string}-${index}`}
             type="button"
             disabled={disabled}
             className={clsx(

@@ -7,8 +7,7 @@ const useWebSocket = (route: string, options?: WebSocketClientOptions): WebSocke
   const wsContext = useContext(WebSocketContext)
 
   const [readyState, setReadyState] = useState<number>(null)
-  const endpointRef = useRef(new WebSocketClientEndpoint(route))
-  const endpoint = endpointRef.current
+  const [endpoint] = useState(() => new WebSocketClientEndpoint(route))
 
   const destructCallback = useRef<VoidFunction>(() => {
     setReadyState(undefined)
@@ -29,14 +28,14 @@ const useWebSocket = (route: string, options?: WebSocketClientOptions): WebSocke
 
     if (!readyState) {
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      wsContext.client.register(endpointRef.current)
+      wsContext.client.register(endpoint)
     } else if (readyState === WebSocket.CLOSED) {
       destructCallback.current()
 
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      wsContext.client.register(endpointRef.current)
+      wsContext.client.register(endpoint)
     }
-  }, [wsContext, readyState])
+  }, [endpoint, wsContext, readyState])
 
   return endpoint
 }

@@ -172,7 +172,7 @@ const EditNodeSection = (props: EditNodeSectionProps) => {
   const onUpdateNode = () => {
     socket.send(WS_TYPE_UPDATE_AGENT, {
       id: node.id,
-    } as UpdateNodeAgentMessage)
+    } satisfies UpdateNodeAgentMessage)
 
     setNode({
       ...node,

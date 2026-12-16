@@ -4,7 +4,7 @@ import { includeIgnoreFile } from '@eslint/compat';
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import { configs, plugins } from 'eslint-config-airbnb-extended';
-import { rules as prettierConfigRules, rules } from 'eslint-config-prettier';
+import { rules as prettierConfigRules } from 'eslint-config-prettier';
 import prettierPlugin from 'eslint-plugin-prettier';
 
 const gitignorePath = path.resolve('.', '.gitignore');
@@ -84,6 +84,10 @@ export default defineConfig([
         ],
         'prettier/prettier': 'error',
         'react-hooks/rules-of-hooks': 'off',
+        'react-hooks/immutability': 'error',
+        'react-hooks/set-state-in-effect': 'warn',
+        'react-hooks/refs': 'error',
+        'react-hooks/use-memo': 'error',
         'react/function-component-definition': 'off',
         'react/prop-types': 'off',
         'react/react-in-jsx-scope': 'off',
@@ -95,10 +99,10 @@ export default defineConfig([
             ignoreFunctionalComponents: true,
         },
         ],
-        'react/no-array-index-key': 'off', //investigate
+        'react/no-array-index-key': 'off',
         'jsx-a11y/click-events-have-key-events': 'off',
-        'jsx-a11y/no-static-element-interactions': 'off', //investigate
-        'jsx-a11y/anchor-is-valid': 'off', //investigate
+        'jsx-a11y/no-static-element-interactions': 'off',
+        'jsx-a11y/anchor-is-valid': 'off',
         'jsx-a11y/label-has-associated-control': 'off',
         '@typescript-eslint/no-unused-expressions': ['error', { allowTernary: true }],
         '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],

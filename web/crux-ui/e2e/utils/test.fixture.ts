@@ -90,7 +90,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   hookTestPageEvents(page, testInfo)
 
   if (CPU_THROTTLE) {
-    const client = await (page.context() as ChromiumBrowserContext).newCDPSession(page)
+    const client = await (page.context() satisfies ChromiumBrowserContext).newCDPSession(page)
     await client.send('Emulation.setCPUThrottlingRate', { rate: CPU_THROTTLE ? Number.parseInt(CPU_THROTTLE, 10) : 2 })
   }
 

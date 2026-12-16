@@ -1,4 +1,4 @@
-FROM ubuntu:noble
+FROM ubuntu:resolute
 
 RUN apt-get update && apt-get install -y docker-compose nodejs npm jq curl zstd libasound2t64
 

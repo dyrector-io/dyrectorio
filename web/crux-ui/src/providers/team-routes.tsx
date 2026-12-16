@@ -1,6 +1,6 @@
 import { TeamRoutes } from '@app/routes'
 import { useRouter } from 'next/router'
-import React, { useMemo } from 'react'
+import { createContext, useMemo } from 'react'
 
 const TEAM_SLUG_PROP = 'selectedTeamSlug'
 
@@ -8,7 +8,7 @@ type TeamRoutesContextProps = {
   routes: TeamRoutes
 }
 
-export const TeamRoutesContext = React.createContext<TeamRoutesContextProps>({ routes: null })
+export const TeamRoutesContext = createContext<TeamRoutesContextProps>({ routes: null })
 
 type TeamRoutesProviderValue = {
   pageProps: any

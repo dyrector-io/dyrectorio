@@ -16,7 +16,7 @@ const EMPTY_KEY_VALUE_PAIR = {
   id: uuid(),
   key: '',
   value: '',
-} as UniqueKeyValue
+} satisfies UniqueKeyValue
 
 type KeyValueElement = UniqueKeyValue & {
   message?: string

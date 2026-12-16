@@ -4,7 +4,7 @@ import { devices, PlaywrightTestConfig } from '@playwright/test'
 import dotenv from 'dotenv'
 import path from 'path'
 
-dotenv.config()
+dotenv.config({ quiet: true })
 
 export const BASE_URL = process.env.E2E_BASE_URL || 'http://localhost:8000'
 export const STORAGE_STATE = path.join(__dirname, 'storageState.json')

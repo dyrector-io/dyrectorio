@@ -2,7 +2,7 @@ import { expect, Page } from '@playwright/test'
 import { TEAM_ROUTES } from 'e2e/utils/common'
 import { test } from '../utils/test.fixture'
 
-const fillNotificationForm = async (page: Page, typeChipText: string, hookUrl: string): string => {
+const fillNotificationForm = async (page: Page, typeChipText: string, hookUrl: string): Promise<string> => {
   const notificationName = `TEST NOTIFICATION ${typeChipText.toUpperCase()}`
 
   await page.goto(TEAM_ROUTES.notification.list())

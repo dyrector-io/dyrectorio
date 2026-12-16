@@ -63,7 +63,7 @@ const LoginPage = (props: LoginPageProps) => {
   const [ui, setUi] = useState(flow.ui)
   const [errors, setErrors] = useState<DyoErrorDto[]>([])
 
-  const recaptcha = useRef<ReCAPTCHA>()
+  const recaptcha = useRef<ReCAPTCHA | null>(null)
   const oidc = mapOidcAvailability(ui)
   const passwordAvailable = passwordMethodAvilable(ui)
 

@@ -38,7 +38,7 @@ const RegisterOidcPage = (props: RegisterPageProps) => {
   const [ui, setUi] = useState(flow.ui)
   const [errors, setErrors] = useState<DyoErrorDto[]>([])
 
-  const recaptcha = useRef<ReCAPTCHA>()
+  const recaptcha = useRef<ReCAPTCHA | null>(null)
 
   const formik = useDyoFormik({
     initialValues: {

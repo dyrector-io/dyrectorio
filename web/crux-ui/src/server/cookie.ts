@@ -30,6 +30,6 @@ export const setCookie = (context: GetServerSidePropsContext, name: string, valu
 }
 
 export const getCookie = (context: GetServerSidePropsContext, name: string): string => {
-  const ssrContext = context as any as GetServerSidePropsContext
+  const ssrContext = context satisfies GetServerSidePropsContext
   return ssrContext.req.cookies[name]
 }

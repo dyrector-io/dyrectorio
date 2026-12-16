@@ -57,7 +57,7 @@ class WebSocketClientEndpoint {
     this.sendWsMessage({
       type,
       data,
-    } as WsMessage)
+    } satisfies WsMessage)
   }
 
   onMessage(message: WsMessage) {

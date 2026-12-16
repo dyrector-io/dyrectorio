@@ -2,7 +2,7 @@ import { API_QUALITY_ASSURANCE } from '@app/routes'
 import { getCruxFromContext } from '@server/crux-api'
 import { GetServerSidePropsContext } from 'next'
 import posthog from 'posthog-js'
-import { ReactHTML } from 'react'
+import { HTMLElementType } from 'react'
 
 export const QA_URL = 'https://eu.posthog.com'
 export const QA_GROUP_TYPE = 'dyoInstance'
@@ -17,7 +17,7 @@ export type QAGroupProperties = {
   name: string
 }
 
-export type QAElementType = keyof Pick<ReactHTML, 'a' | 'div' | 'button' | 'img' | 'select'>
+export type QAElementType = Extract<HTMLElementType, 'a' | 'div' | 'button' | 'img' | 'select'>
 export type QAElementEvent = {
   label: string
   elementType: QAElementType

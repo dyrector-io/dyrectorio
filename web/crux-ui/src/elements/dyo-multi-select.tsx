@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import useTranslation from 'next-translate/useTranslation'
-import React, { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import DyoCheckbox from './dyo-checkbox'
 import DyoIcon from './dyo-icon'
 import DyoMessage from './dyo-message'
@@ -25,7 +25,7 @@ export type DyoMultiSelectProps<T extends MutliSelectItem> = {
 const DyoMultiSelect = <T extends MutliSelectItem>(props: DyoMultiSelectProps<T>) => {
   const {
     message,
-    messageType,
+    messageType = 'error',
     disabled,
     className,
     grow,
@@ -135,10 +135,3 @@ const DyoMultiSelect = <T extends MutliSelectItem>(props: DyoMultiSelectProps<T>
 export default DyoMultiSelect
 
 DyoMultiSelect.displayName = 'DyoMultiSelect'
-DyoMultiSelect.defaultProps = {
-  className: null,
-  disabled: false,
-  grow: false,
-  message: null,
-  messageType: 'error',
-}

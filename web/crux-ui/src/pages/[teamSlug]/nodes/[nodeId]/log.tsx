@@ -57,7 +57,7 @@ const NodeContainerLogPage = (props: InstanceLogPageProps) => {
       sock.send(WS_TYPE_WATCH_CONTAINER_LOG, {
         container,
         take: LOG_TAKE_VALUES[takeIndex],
-      } as WatchContainerLogMessage)
+      } satisfies WatchContainerLogMessage)
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

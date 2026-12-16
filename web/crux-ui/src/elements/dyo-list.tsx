@@ -1,6 +1,5 @@
 import assert from 'assert'
 import clsx from 'clsx'
-import React from 'react'
 
 export type DyoListItemBuilder<T> = (it: T, index: number) => React.ReactNode[]
 
@@ -78,7 +77,7 @@ export const DyoList = <T,>(props: DyoListProps<T>) => {
             <div className="table-row">
               {headers.map((header, index) => (
                 <div
-                  key={`${key}-header-${index}`}
+                  key={`${key as string}-header-${index}`}
                   className={clsx(
                     'table-cell text-left align-middle',
                     headerClassNames[index] ?? 'text-bright font-bold h-8 mb-4 ml-2 mr-auto',
@@ -93,10 +92,13 @@ export const DyoList = <T,>(props: DyoListProps<T>) => {
         ) : null}
         <div className="table-row-group">
           {data.map((row, rowIndex) => (
-            <div className={clsx('table-row', cellClick ? 'cursor-pointer' : null)} key={`${key}-${rowIndex}`}>
+            <div
+              className={clsx('table-row', cellClick ? 'cursor-pointer' : null)}
+              key={`${key as string}-${rowIndex}`}
+            >
               {row.map((_, colIndex) => (
                 <div
-                  key={`${key}-${colIndex}-${rowIndex}`}
+                  key={`${key as string}-${colIndex}-${rowIndex}`}
                   className={clsx(
                     'table-cell align-middle',
                     !noSeparator ? 'border-t-2 border-light-grey' : null,

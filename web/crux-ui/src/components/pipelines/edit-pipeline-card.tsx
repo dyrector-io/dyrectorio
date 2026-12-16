@@ -103,7 +103,7 @@ const EditPipelineCard = (props: EditPipelineCardProps) => {
         } else {
           result = {
             ...values,
-          } as PipelineDetails
+          } satisfies PipelineDetails
         }
 
         setPipeline(result)

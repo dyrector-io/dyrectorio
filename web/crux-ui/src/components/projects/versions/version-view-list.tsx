@@ -42,7 +42,7 @@ const VersionViewList = (props: VersionViewListProps) => {
 
     state.versionSock.send(WS_TYPE_DELETE_IMAGE, {
       imageId: item.id,
-    } as DeleteImageMessage)
+    } satisfies DeleteImageMessage)
   }
 
   const onOpenTagsDialog = (it: VersionImage) => {

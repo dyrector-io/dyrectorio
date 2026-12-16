@@ -152,24 +152,10 @@ export const wsPatchMatchLoadBalancer = (loadbalancer: boolean) => (payload: any
 export const wsPatchMatchLBAnnotations = (key: string, value: string) => (payload: any) =>
   payload.config?.extraLBAnnotations?.some(it => it.key === key && it.value === value)
 
-const healthCheckProbesAreEqual = (one: HealthCheckProbe, other: HealthCheckProbe): boolean => {
-  if (one === null) {
-    return other === null
-  }
+const healthCheckNetworkProbesAreEqual = (one: HealthCheckNetworkProbe, other: HealthCheckNetworkProbe): boolean =>
+  one.path === other.path && one.port === other.port
 
-  if (other === null || one.type !== other.type) {
-    return false
-  }
-
-  if (one.type === 'http' || one.type === 'grpc') {
-    other = other as HealthCheckNetworkProbe
-
-    return one.path === other.path && one.port === other.port
-  }
-
-  one = one as HealthCheckCommandProbe
-  other = other as HealthCheckCommandProbe
-
+const healthCheckCommandProbesAreEqual = (one: HealthCheckCommandProbe, other: HealthCheckCommandProbe): boolean => {
   const oneCommands = one.command ?? []
   const otherCommands = other.command ?? []
 
@@ -182,6 +168,22 @@ const healthCheckProbesAreEqual = (one: HealthCheckProbe, other: HealthCheckProb
 
     return oneCmd.key !== otherCmd.key
   })
+}
+
+const healthCheckProbesAreEqual = (one: HealthCheckProbe, other: HealthCheckProbe): boolean => {
+  if (one === null) {
+    return other === null
+  }
+
+  if (other === null || one.type !== other.type) {
+    return false
+  }
+
+  if (one.type === 'http' || one.type === 'grpc') {
+    return healthCheckNetworkProbesAreEqual(one, other as HealthCheckNetworkProbe)
+  }
+
+  return healthCheckCommandProbesAreEqual(one as HealthCheckCommandProbe, other as HealthCheckCommandProbe)
 }
 
 export const wsPatchMatchHealthCheck =
@@ -198,24 +200,10 @@ export const wsPatchMatchHealthCheck =
     )
   }
 
-const jsonHealthCheckProbesAreEqual = (json: JsonHealthCheckProbe, config: HealthCheckProbe): boolean => {
-  if (json === null) {
-    return config === null
-  }
-
-  if (config === null || json.type !== config.type) {
-    return false
-  }
-
-  if (json.type === 'http' || json.type === 'grpc') {
-    config = config as HealthCheckNetworkProbe
-
-    return json.path === config.path && json.port === config.port
-  }
-
-  json = json as JsonHealthCheckCommandProbe
-  config = config as HealthCheckCommandProbe
-
+const jsonHealthCheckCommandProbesAreEqual = (
+  json: JsonHealthCheckCommandProbe,
+  config: HealthCheckCommandProbe,
+): boolean => {
   const jsonCommands = json.command ?? []
   const configCommands = config.command ?? []
 
@@ -228,6 +216,22 @@ const jsonHealthCheckProbesAreEqual = (json: JsonHealthCheckProbe, config: Healt
 
     return oneCmd !== otherCmd.key
   })
+}
+
+const jsonHealthCheckProbesAreEqual = (json: JsonHealthCheckProbe, config: HealthCheckProbe): boolean => {
+  if (json === null) {
+    return config === null
+  }
+
+  if (config === null || json.type !== config.type) {
+    return false
+  }
+
+  if (json.type === 'http' || json.type === 'grpc') {
+    return healthCheckNetworkProbesAreEqual(json, config as HealthCheckNetworkProbe)
+  }
+
+  return jsonHealthCheckCommandProbesAreEqual(json as JsonHealthCheckCommandProbe, config as HealthCheckCommandProbe)
 }
 
 export const wsPatchMatchJsonHealthCheck =

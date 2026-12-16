@@ -62,7 +62,7 @@ const EditNodeCard = (props: EditNodeCardProps) => {
             id: node.id,
             status: node.status,
             type: node.type,
-          } as NodeDetails
+          } satisfies NodeDetails
         }
 
         await onNodeEdited(result)

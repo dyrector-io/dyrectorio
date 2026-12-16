@@ -17,7 +17,7 @@ import {
   WS_TYPE_CONTAINER_COMMAND,
   WS_TYPE_DELETE_CONTAINER,
   WS_TYPE_WATCH_CONTAINERS_STATE,
-  WatchContainerStatusMessage,
+  WatchContainerStateMessage,
   containerPortsToString,
   containerPrefixNameOf,
 } from '@app/models'
@@ -145,7 +145,7 @@ const useNodeDetailsState = (options: NodeDetailsStateOptions): [NodeDetailsStat
 
   useEffect(() => {
     if (node.status === 'connected') {
-      sock.send(WS_TYPE_WATCH_CONTAINERS_STATE, { prefix: '' } as WatchContainerStatusMessage)
+      sock.send(WS_TYPE_WATCH_CONTAINERS_STATE, { prefix: '' } satisfies WatchContainerStateMessage)
     }
   }, [node.status, sock])
 
@@ -184,7 +184,7 @@ const useNodeDetailsState = (options: NodeDetailsStateOptions): [NodeDetailsStat
     sock.send(WS_TYPE_CONTAINER_COMMAND, {
       container: container.id,
       operation,
-    } as ContainerCommandMessage)
+    } satisfies ContainerCommandMessage)
   }
 
   const setTargetStateFor = (container: Container, state: ContainerState) => {
@@ -227,7 +227,7 @@ const useNodeDetailsState = (options: NodeDetailsStateOptions): [NodeDetailsStat
 
     sock.send(WS_TYPE_DELETE_CONTAINER, {
       container: container.id,
-    } as DeleteContainerMessage)
+    } satisfies DeleteContainerMessage)
   }
 
   return [

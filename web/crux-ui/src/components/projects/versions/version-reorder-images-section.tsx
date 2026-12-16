@@ -3,10 +3,10 @@ import { DyoCard } from '@app/elements/dyo-card'
 import { VersionImage } from '@app/models'
 import clsx from 'clsx'
 import useTranslation from 'next-translate/useTranslation'
-import { useState } from 'react'
+import { useImperativeHandle, useState } from 'react'
 
 const sortImages = (images: VersionImage[], order: Map<string, number>): VersionImage[] => {
-  const sorted = images.sort((one, other) => {
+  const sorted = [...images].sort((one, other) => {
     const oneOrder = order.get(one.id)
     const otherOrder = order.get(other.id)
 
@@ -36,7 +36,7 @@ const orderImages = (images: VersionImage[]): VersionImage[] => {
 
 type VersionReorderImagesSectionProps = {
   images: VersionImage[]
-  saveRef: React.MutableRefObject<VoidFunction>
+  saveRef: React.RefObject<VoidFunction>
   onSave: (images: VersionImage[]) => void
 }
 
@@ -45,13 +45,17 @@ const VersionReorderImagesSection = (props: VersionReorderImagesSectionProps) =>
 
   const { t } = useTranslation('images')
 
-  const [items, setItems] = useState(orderImages(images))
+  const [items, setItems] = useState(() => orderImages(images))
 
-  saveRef.current = () => {
-    const sorted = orderImagesByIndex(images, items)
+  useImperativeHandle(
+    saveRef,
+    () => () => {
+      const sorted = orderImagesByIndex(images, items)
 
-    onSave(sorted)
-  }
+      onSave(sorted)
+    },
+    [images, items, onSave],
+  )
 
   const itemTemplate = (img: VersionImage, index: number) => (
     <DyoCard key={img.id} className="grid grid-cols-4 items-center text-bright m-2 p-4">

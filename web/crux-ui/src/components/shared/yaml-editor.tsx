@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { highlight, languages } from 'prismjs'
 import 'prismjs/components/prism-yaml'
 import 'prismjs/themes/prism-tomorrow.css'
-import { useRef, useState } from 'react'
+import { ComponentRef, useRef, useState } from 'react'
 import Editor from 'react-simple-code-editor'
 
 type YamlEditorProps = {
@@ -16,7 +16,7 @@ const YamlEditor = (props: YamlEditorProps) => {
   const { className, readOnly, initialValue, onChange: propsOnChange } = props
 
   const [state, setState] = useState(initialValue ?? '')
-  const ref = useRef()
+  const ref = useRef<ComponentRef<typeof Editor>>(null)
 
   const onChange = (text: string) => {
     setState(text)

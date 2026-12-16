@@ -19,6 +19,9 @@ export type PaginatorProps = {
   noTexts?: boolean
   onChanged: (settings: PaginationSettings) => void
 }
+
+const getMaxPage = (length: number, pageSize: number): number => Math.max(0, Math.ceil(length / pageSize) - 1)
+
 export type ChangePageProps = { type: PaginationType } | { type: 'exact'; page: number }
 
 const Paginator = (props: PaginatorProps) => {
@@ -33,7 +36,7 @@ const Paginator = (props: PaginatorProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [length])
 
-  const maxPage = Math.ceil(length / pagination.pageSize) - 1
+  const maxPage = getMaxPage(length, pagination.pageSize)
   const pageFrom = length > 0 ? pagination.pageSize * pagination.pageNumber + 1 : 0
   const pageTo = pageFrom + pagination.pageSize - 1 > length ? length : pageFrom + pagination.pageSize - 1
   const disabled = length === 0
@@ -75,7 +78,7 @@ const Paginator = (props: PaginatorProps) => {
 
         <DyoSelect
           onChange={index => {
-            const newMaxPage = Math.ceil(length / PAGE_SIZE_VALUES[index]) - 1
+            const newMaxPage = getMaxPage(length, PAGE_SIZE_VALUES[index])
             const newPagination: PaginationSettings = {
               pageSize: PAGE_SIZE_VALUES[index],
               pageNumber: Math.min(newMaxPage, pagination.pageNumber),

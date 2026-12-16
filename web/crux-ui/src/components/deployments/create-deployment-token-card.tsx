@@ -37,10 +37,11 @@ const CreateDeploymentTokenCard = (props: CreateDeploymentTokenCardProps) => {
   const [token, setToken] = useState<DeploymentTokenCreated>(null)
 
   const onClose = () => {
-    delete token.curl
-    delete token.token
+    const createdToken = { ...token }
+    delete createdToken.curl
+    delete createdToken.token
 
-    onTokenCreated(token)
+    onTokenCreated(createdToken)
   }
 
   const onCopyCurl = () => writeToClipboard(t, token.curl)
@@ -54,7 +55,7 @@ const CreateDeploymentTokenCard = (props: CreateDeploymentTokenCardProps) => {
     initialValues: {
       name: '',
       expirationInDays: EXPIRATION_VALUES[0],
-    } as CreateDeploymentToken,
+    } satisfies CreateDeploymentToken,
     onSubmit: async (values, { setFieldError }) => {
       const res = await sendForm('PUT', routes.deployment.api.token(deployment.id), values)
 

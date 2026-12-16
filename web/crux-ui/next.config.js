@@ -10,8 +10,5 @@ const nextTranslate = require('next-translate-plugin')
 
 module.exports = {
   ...nextTranslate(),
-  eslint: {
-    dirs: ['src', 'e2e'],
-  },
   output: 'standalone',
 }
