@@ -40,8 +40,7 @@ const usePagination = <T>(options: PaginationOptions<T>): [Pagination<T>, Dispat
 
     setData(list.items)
     setTotal(list.total)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settings])
+  }, [settings, fetchCall])
 
   useEffect(() => {
     // eslint-disable-next-line @typescript-eslint/no-floating-promises

@@ -75,7 +75,7 @@ const Paginator = (props: PaginatorProps) => {
 
         <DyoSelect
           onChange={index => {
-            const newMaxPage = Math.ceil(length / PAGE_SIZE_VALUES[index]) - 1
+            const newMaxPage = Math.ceil(length / PAGE_SIZE_VALUES[index])
             const newPagination: PaginationSettings = {
               pageSize: PAGE_SIZE_VALUES[index],
               pageNumber: Math.min(newMaxPage, pagination.pageNumber),
