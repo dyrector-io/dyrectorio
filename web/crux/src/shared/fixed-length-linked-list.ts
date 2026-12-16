@@ -6,7 +6,6 @@ type Link<T> = {
 class FixedLengthLinkedListIterator<T> implements Iterator<T> {
   constructor(private link: Link<T>) {}
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   next(): IteratorResult<T, T> {
     const result = {
       done: !this.link,

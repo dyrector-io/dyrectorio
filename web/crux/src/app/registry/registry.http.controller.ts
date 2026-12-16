@@ -1,6 +1,17 @@
-import { Controller, Get, HttpCode, HttpStatus, PipeTransform, Type, UseGuards } from '@nestjs/common'
-import { Delete, Post, Put } from '@nestjs/common/decorators/http/request-mapping.decorator'
-import { Body, Param } from '@nestjs/common/decorators/http/route-params.decorator'
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  PipeTransform,
+  Post,
+  Put,
+  Type,
+  UseGuards,
+} from '@nestjs/common'
 import {
   ApiBadRequestResponse,
   ApiBody,

@@ -3,7 +3,6 @@ import { ConfigModule } from '@nestjs/config'
 import { CruxJwtModuleImports } from 'src/config/jwt.config'
 import EncryptionService from 'src/services/encryption.service'
 import KratosService from 'src/services/kratos.service'
-import PrismaService from 'src/services/prisma.service'
 import AgentModule from '../agent/agent.module'
 import AuditLoggerModule from '../audit.logger/audit.logger.module'
 import AuditMapper from '../audit/audit.mapper'
@@ -38,7 +37,6 @@ import DeployWebSocketGateway from './deploy.ws.gateway'
   exports: [DeployService, DeployMapper],
   controllers: [DeployHttpController],
   providers: [
-    PrismaService,
     DeployService,
     DeployDomainEventListener,
     DeployMapper,

@@ -624,7 +624,7 @@ export default class DeployMapper {
       case 'json-file':
         return ProtoDriverType.JSON_FILE
       default:
-        return driverTypeFromJSON(it.toUpperCase())
+        return driverTypeFromJSON((it as string).toUpperCase())
     }
   }
 

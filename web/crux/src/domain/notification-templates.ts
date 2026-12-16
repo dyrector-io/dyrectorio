@@ -5,13 +5,7 @@ import { CruxInternalServerErrorException } from 'src/exception/crux-exception'
 const title = 'dyrector.io'
 
 export type NotificationMessageType =
-  | 'node'
-  | 'version'
-  | 'invite'
-  | 'deploy-failed'
-  | 'deploy-successful'
-  | 'image-pushed'
-  | 'image-pulled'
+  'node' | 'version' | 'invite' | 'deploy-failed' | 'deploy-successful' | 'image-pushed' | 'image-pulled'
 
 export type BaseMessage = {
   owner: Identity | string

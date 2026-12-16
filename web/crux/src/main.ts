@@ -24,6 +24,7 @@ import HttpLoggerInterceptor from './interceptors/http.logger.interceptor'
 import PrismaErrorInterceptor from './interceptors/prisma-error-interceptor'
 import prismaBootstrap from './services/prisma.bootstrap'
 import { productionEnvironment } from './shared/config'
+import { httpOnlyGuard, httpOnlyInterceptor } from './shared/http-only'
 import DyoWsAdapter from './websockets/dyo.ws.adapter'
 
 const CRUX_COMMANDS = ['serve', 'encrypt'] as const
@@ -101,12 +102,14 @@ const serve = async () => {
 
   const authGuard = app.get(JwtAuthGuard)
   app.useGlobalFilters(new HttpExceptionFilter())
-  app.useGlobalGuards(authGuard, app.get(TeamAccessGuard), app.get(UuidValidationGuard))
+  app.useGlobalGuards(...[authGuard, app.get(TeamAccessGuard), app.get(UuidValidationGuard)].map(httpOnlyGuard))
   app.useGlobalInterceptors(
-    new HttpLoggerInterceptor(),
-    app.get(PrismaErrorInterceptor),
-    new CreatedWithLocationInterceptor(),
-    app.get(AuditLoggerInterceptor),
+    ...[
+      new HttpLoggerInterceptor(),
+      app.get(PrismaErrorInterceptor),
+      new CreatedWithLocationInterceptor(),
+      app.get(AuditLoggerInterceptor),
+    ].map(httpOnlyInterceptor),
   )
   app.useGlobalPipes(new ValidationPipe({ transform: true }))
 
@@ -165,6 +168,5 @@ if (command === 'serve') {
   // eslint-disable-next-line @typescript-eslint/no-floating-promises
   serve()
 } else {
-  // eslint-disable-next-line @typescript-eslint/no-floating-promises
   encrypt(process.argv)
 }

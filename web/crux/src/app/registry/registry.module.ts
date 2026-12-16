@@ -5,7 +5,6 @@ import NotificationTemplateBuilder from 'src/builders/notification.template.buil
 import { CruxJwtModuleImports } from 'src/config/jwt.config'
 import EncryptionService from 'src/services/encryption.service'
 import KratosService from 'src/services/kratos.service'
-import PrismaService from 'src/services/prisma.service'
 import AuditLoggerModule from '../audit.logger/audit.logger.module'
 import TeamModule from '../team/team.module'
 import TeamRepository from '../team/team.repository'
@@ -22,7 +21,6 @@ import RegistryWebSocketGateway from './registry.ws.gateway'
   controllers: [RegistryHttpController],
   providers: [
     RegistryService,
-    PrismaService,
     RegistryMapper,
     TeamRepository,
     KratosService,

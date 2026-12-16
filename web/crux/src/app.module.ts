@@ -27,9 +27,10 @@ import TeamAccessGuard from './guards/team-access.guard'
 import UuidValidationGuard from './guards/uuid-params.validation.guard'
 import EmailModule from './mailer/email.module'
 import ShutdownService from './services/application.shutdown.service'
-import PrismaService from './services/prisma.service'
+import PrismaModule from './services/prisma.module'
 
 const imports = [
+  PrismaModule,
   ProjectModule,
   RegistryModule,
   NodeModule,
@@ -64,6 +65,6 @@ if (process.env.NODE_ENV === 'production') {
 @Module({
   imports,
   controllers: [],
-  providers: [PrismaService, ShutdownService, UuidValidationGuard, TeamAccessGuard, QualityAssuranceModule],
+  providers: [ShutdownService, UuidValidationGuard, TeamAccessGuard, QualityAssuranceModule],
 })
 export default class AppModule {}

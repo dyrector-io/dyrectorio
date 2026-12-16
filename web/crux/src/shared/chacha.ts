@@ -1,18 +1,19 @@
 import * as crypto from 'crypto'
 
 type EncryptedData = {
-  nonce: Buffer
-  encrypted: Buffer
-  authTag: Buffer
+  nonce: Uint8Array
+  encrypted: Uint8Array
+  authTag: Uint8Array
 }
 
 const KEY_LENGTH = 32
 const INIT_VECTOR_LENGTH = 12
 const AUTH_TAG_LENGTH = 16
 
-const concatEncryptedData = (data: EncryptedData): Buffer => Buffer.concat([data.authTag, data.nonce, data.encrypted])
+const concatEncryptedData = (data: EncryptedData): Buffer<ArrayBuffer> =>
+  Buffer.concat([data.authTag, data.nonce, data.encrypted])
 
-const sliceEncryptedBuffer = (data: Buffer): EncryptedData => {
+const sliceEncryptedBuffer = (data: Uint8Array): EncryptedData => {
   const encryptedDataStart = AUTH_TAG_LENGTH + INIT_VECTOR_LENGTH
 
   return {
@@ -22,7 +23,7 @@ const sliceEncryptedBuffer = (data: Buffer): EncryptedData => {
   }
 }
 
-export const encryptChaCha20 = (key: string, data: string): Buffer => {
+export const encryptChaCha20 = (key: string, data: string): Buffer<ArrayBuffer> => {
   const cipherKey = Buffer.from(key, 'base64url')
   const nonce = crypto.randomBytes(INIT_VECTOR_LENGTH)
 
@@ -41,7 +42,7 @@ export const encryptChaCha20 = (key: string, data: string): Buffer => {
   })
 }
 
-export const decryptChaCha20 = (key: string, binary: Buffer): string => {
+export const decryptChaCha20 = (key: string, binary: Uint8Array): string => {
   const data = sliceEncryptedBuffer(binary)
 
   const cipherKey = Buffer.from(key, 'base64url')

@@ -1,7 +1,6 @@
 import { HttpModule } from '@nestjs/axios'
 import { Module } from '@nestjs/common'
 import KratosService from 'src/services/kratos.service'
-import PrismaService from 'src/services/prisma.service'
 import TemplateFileService from 'src/services/template.file.service'
 import AgentModule from '../agent/agent.module'
 import AuditLoggerModule from '../audit.logger/audit.logger.module'
@@ -29,6 +28,6 @@ import TemplateService from './template.service'
   ],
   exports: [TemplateService],
   controllers: [TemplateHttpController],
-  providers: [TemplateService, PrismaService, TemplateFileService, KratosService, TeamRepository],
+  providers: [TemplateService, TemplateFileService, KratosService, TeamRepository],
 })
 export default class TemplateModule {}

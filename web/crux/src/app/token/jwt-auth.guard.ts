@@ -144,8 +144,8 @@ export const identityOfRequest = (context: ExecutionContext): Identity => {
   return req.identity
 }
 
-export const IdentityFromRequest = createParamDecorator(
-  (_: unknown, context: ExecutionContext): Identity => identityOfRequest(context),
+export const IdentityFromRequest = createParamDecorator((_: unknown, context: ExecutionContext): Identity =>
+  identityOfRequest(context),
 )
 
 export const identityOfSocket = (context: ExecutionContext): Identity => {
@@ -154,6 +154,6 @@ export const identityOfSocket = (context: ExecutionContext): Identity => {
   return req.identity
 }
 
-export const IdentityFromSocket = createParamDecorator(
-  (_: unknown, context: ExecutionContext): Identity => identityOfSocket(context),
+export const IdentityFromSocket = createParamDecorator((_: unknown, context: ExecutionContext): Identity =>
+  identityOfSocket(context),
 )

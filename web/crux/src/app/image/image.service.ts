@@ -209,7 +209,6 @@ export default class ImageService {
     return dtos
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async patchImage(teamSlug: string, imageId: string, request: PatchImageDto, identity: Identity): Promise<void> {
     const currentConfig = await this.prisma.containerConfig.findFirstOrThrow({
       where: {

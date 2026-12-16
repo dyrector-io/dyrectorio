@@ -94,7 +94,7 @@ export default class TemplateService {
     }
   }
 
-  private idify<T extends object>(object: T): T {
+  private idify<T extends object>(object: T): T & { id: string } {
     return { ...object, id: uuid() }
   }
 

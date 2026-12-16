@@ -130,7 +130,7 @@ describe('WsNamespace', () => {
 
       namespace.onSubscribe(client, callbacks, subscribeMessage)
 
-      expect(subscribe).toBeCalledWith(subscribeMessage)
+      expect(subscribe).toHaveBeenCalledWith(subscribeMessage)
     })
 
     it('should call the transform callback with the result of the subscribe callback', () => {
@@ -142,7 +142,7 @@ describe('WsNamespace', () => {
       namespace.onSubscribe(client, callbacks, subscribeMessage)
 
       const subscribeResult = subscribe.mock.results[0].value
-      expect(transform).toBeCalledWith(subscribeResult)
+      expect(transform).toHaveBeenCalledWith(subscribeResult)
     })
 
     it('should return the values returned by the subscribe callback with the corrected path', async () => {
@@ -282,7 +282,7 @@ describe('WsNamespace', () => {
 
       namespace.onUnsubscribe(client, unsubscribeMessage)
 
-      expect(unsubscribe).toBeCalled()
+      expect(unsubscribe).toHaveBeenCalled()
     })
 
     it('should call the unsubscribe callback with a fake subscription message when the message is not provided (client disconnects)', () => {
@@ -292,7 +292,7 @@ describe('WsNamespace', () => {
 
       namespace.onUnsubscribe(client, null)
 
-      expect(unsubscribe).toBeCalled()
+      expect(unsubscribe).toHaveBeenCalled()
       expect(unsubscribe.mock.lastCall[0]).toEqual(unsubscribeMessage)
     })
 
@@ -306,7 +306,7 @@ describe('WsNamespace', () => {
 
       namespace.onUnsubscribe(client, unsubscribeMessage)
 
-      expect(transform).toBeCalled()
+      expect(transform).toHaveBeenCalled()
     })
 
     it("should remove the namespace from the client's subscriptions when the unsubscribe callback is present", async () => {
@@ -573,15 +573,15 @@ describe('WsNamespace', () => {
       it("should call each subscribed clients' send method", () => {
         namespace.sendToAll(message)
 
-        expect(oneClient.sendWsMessage).toBeCalled()
-        expect(otherClient.sendWsMessage).toBeCalled()
+        expect(oneClient.sendWsMessage).toHaveBeenCalled()
+        expect(otherClient.sendWsMessage).toHaveBeenCalled()
       })
 
       it('should send the message with the correct path to each client', () => {
         namespace.sendToAll(message)
 
-        expect(oneClient.sendWsMessage).toBeCalledWith(sentMessage)
-        expect(otherClient.sendWsMessage).toBeCalledWith(sentMessage)
+        expect(oneClient.sendWsMessage).toHaveBeenCalledWith(sentMessage)
+        expect(otherClient.sendWsMessage).toHaveBeenCalledWith(sentMessage)
       })
     })
 
@@ -589,15 +589,15 @@ describe('WsNamespace', () => {
       it("should call all but the specified subscribed clients' send method", () => {
         namespace.sendToAllExcept(otherClient, message)
 
-        expect(oneClient.sendWsMessage).toBeCalled()
-        expect(otherClient.sendWsMessage).not.toBeCalled()
+        expect(oneClient.sendWsMessage).toHaveBeenCalled()
+        expect(otherClient.sendWsMessage).not.toHaveBeenCalled()
       })
 
       it('should send the message with the correct path to all but the specified client', () => {
         namespace.sendToAllExcept(oneClient, message)
 
-        expect(oneClient.sendWsMessage).not.toBeCalledWith(sentMessage)
-        expect(otherClient.sendWsMessage).toBeCalledWith(sentMessage)
+        expect(oneClient.sendWsMessage).not.toHaveBeenCalledWith(sentMessage)
+        expect(otherClient.sendWsMessage).toHaveBeenCalledWith(sentMessage)
       })
     })
   })

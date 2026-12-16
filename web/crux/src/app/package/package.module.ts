@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common'
-import PrismaService from 'src/services/prisma.service'
 import ContainerModule from '../container/container.module'
 import DeployModule from '../deploy/deploy.module'
 import NodeModule from '../node/node.module'
@@ -15,6 +14,6 @@ import PackageService from './package.service'
   imports: [ProjectModule, VersionModule, TeamModule, NodeModule, ContainerModule, DeployModule],
   exports: [],
   controllers: [PackageHttpController],
-  providers: [PrismaService, PackageService, PackageMapper, TeamRepository],
+  providers: [PackageService, PackageMapper, TeamRepository],
 })
 export default class PackageModule {}

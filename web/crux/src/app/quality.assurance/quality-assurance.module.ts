@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common'
-import PrismaService from 'src/services/prisma.service'
 import QualityAssuranceController from './quality-assurance.http.controller'
 import QualityAssuranceService from './quality-assurance.service'
 
@@ -7,6 +6,6 @@ import QualityAssuranceService from './quality-assurance.service'
   imports: [],
   exports: [],
   controllers: [QualityAssuranceController],
-  providers: [QualityAssuranceService, PrismaService],
+  providers: [QualityAssuranceService],
 })
 export default class QualityAssuranceModule {}

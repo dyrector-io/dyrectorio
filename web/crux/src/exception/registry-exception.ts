@@ -1,4 +1,4 @@
-/* eslint-disable import/prefer-default-export */
+/* eslint-disable import-x/prefer-default-export */
 import { CruxBadRequestException, CruxInternalServerErrorException, CruxUnauthorizedException } from './crux-exception'
 
 export const getRegistryApiException = (res: Response, endpoint: string) => {

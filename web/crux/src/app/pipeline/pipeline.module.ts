@@ -3,7 +3,6 @@ import { CruxJwtModuleImports } from 'src/config/jwt.config'
 import AzureDevOpsService from 'src/services/azure-devops.service'
 import EncryptionService from 'src/services/encryption.service'
 import KratosService from 'src/services/kratos.service'
-import PrismaService from 'src/services/prisma.service'
 import AuditLoggerModule from '../audit.logger/audit.logger.module'
 import AuditModule from '../audit/audit.module'
 import TeamModule from '../team/team.module'
@@ -23,7 +22,6 @@ import PipelineWebSocketGateway from './pipeline.ws.gateway'
     PipelineService,
     PipelineRunStateService,
     PipelineWebSocketGateway,
-    PrismaService,
     PipelineMapper,
     TeamRepository,
     AzureDevOpsService,

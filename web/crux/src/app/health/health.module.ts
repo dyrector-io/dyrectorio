@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common'
-import PrismaService from 'src/services/prisma.service'
 import HealthHttpController from './health.http.controller'
 import HealthService from './health.service'
 
@@ -7,6 +6,6 @@ import HealthService from './health.service'
   imports: [],
   exports: [],
   controllers: [HealthHttpController],
-  providers: [PrismaService, HealthService],
+  providers: [HealthService],
 })
 export default class HealthModule {}

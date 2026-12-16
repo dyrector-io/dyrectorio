@@ -1,5 +1,4 @@
-import { Injectable } from '@nestjs/common'
-import { CanActivate, ExecutionContext } from '@nestjs/common/interfaces'
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import PrismaService from 'src/services/prisma.service'
 
 @Injectable()
