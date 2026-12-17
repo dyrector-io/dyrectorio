@@ -11,4 +11,8 @@ const nextTranslate = require('next-translate-plugin')
 module.exports = {
   ...nextTranslate(),
   output: 'standalone',
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
 }

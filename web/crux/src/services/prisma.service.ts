@@ -1,8 +1,11 @@
-import { INestApplication, Injectable, OnModuleInit } from '@nestjs/common'
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common'
 import { Prisma, PrismaClient } from '@prisma/client'
 
 @Injectable()
-export default class PrismaService extends PrismaClient<Prisma.PrismaClientOptions, 'query'> implements OnModuleInit {
+export default class PrismaService
+  extends PrismaClient<Prisma.PrismaClientOptions, 'query'>
+  implements OnModuleInit, OnModuleDestroy
+{
   constructor() {
     super({
       log: [{ emit: 'stdout', level: 'warn' }],
@@ -13,10 +16,8 @@ export default class PrismaService extends PrismaClient<Prisma.PrismaClientOptio
     await this.$connect()
   }
 
-  async enableShutdownHooks(app: INestApplication) {
-    this.$on('beforeExit', async () => {
-      await app.close()
-    })
+  async onModuleDestroy() {
+    await this.$disconnect()
   }
 
   async tableExists(name: string): Promise<boolean> {
