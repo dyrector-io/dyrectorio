@@ -3,9 +3,11 @@ import { invalidArgument } from '@app/error-responses'
 import {
   AxiosErrorResponse,
   Login,
+  LoginVerificationRequiredError,
   UpdateLoginWithOidc,
   UpdateLoginWithPassword,
   toKratosLocationChangeRequiredError,
+  verificationFlowIdOfKratosError,
 } from '@app/models'
 import { LoginFlow, UpdateLoginFlowBody } from '@ory/kratos-client'
 import { validateCaptcha } from '@server/captcha'
@@ -80,6 +82,18 @@ const onPost = async (req: NextApiRequest, res: NextApiResponse) => {
     if (isAlreadyLoggedIn(flowResponse)) {
       forwardCookieToResponse(res, err.response)
       res.status(409).end()
+      return
+    }
+
+    const verificationFlowId = verificationFlowIdOfKratosError(err)
+    if (verificationFlowId) {
+      forwardCookieToResponse(res, err.response)
+
+      const verificationErrorResponse: LoginVerificationRequiredError = {
+        verificationFlowId,
+      }
+
+      res.status(412).json(verificationErrorResponse)
       return
     }
 
