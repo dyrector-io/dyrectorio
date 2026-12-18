@@ -1,5 +1,5 @@
 import { SingleFormLayout } from '@app/components/layout'
-import { ATTRIB_CSRF, HEADER_LOCATION, KRATOS_ERROR_NO_VERIFIED_EMAIL_ADDRESS } from '@app/const'
+import { ATTRIB_CSRF, HEADER_LOCATION } from '@app/const'
 import DyoButton from '@app/elements/dyo-button'
 import { DyoCard } from '@app/elements/dyo-card'
 import DyoForm from '@app/elements/dyo-form'
@@ -10,7 +10,7 @@ import DyoPassword from '@app/elements/dyo-password'
 import DyoSingleFormHeading from '@app/elements/dyo-single-form-heading'
 import DyoSingleFormLogo from '@app/elements/dyo-single-form-logo'
 import useDyoFormik from '@app/hooks/use-dyo-formik'
-import { DyoErrorDto, Login, OidcProvider, oidcEnabled } from '@app/models'
+import { DyoErrorDto, Login, LoginVerificationRequiredError, OidcProvider, oidcEnabled } from '@app/models'
 import {
   API_AUTH_LOGIN,
   ROUTE_DOCS,
@@ -131,10 +131,14 @@ const LoginPage = (props: LoginPageProps) => {
 
       if (res.ok) {
         await router.replace(invitation ? teamInvitationUrl(invitation) : ROUTE_INDEX)
-      } else if (res.status === 410) {
-        await router.reload()
       } else if (res.status === 409) {
         toast.error(t('validSessionDetected'))
+      } else if (res.status === 410) {
+        await router.reload()
+      } else if (res.status === 412) {
+        const result: LoginVerificationRequiredError = await res.json()
+
+        await router.push(verificationUrl({ email: values.email, flow: result.verificationFlowId }))
       } else {
         recaptcha.current?.reset()
         const result = await res.json()
@@ -142,13 +146,7 @@ const LoginPage = (props: LoginPageProps) => {
         if (isDyoError(result)) {
           setErrors(upsertDyoError(errors, result as DyoErrorDto))
         } else if (result?.ui) {
-          const newUi = result.ui as UiContainer
-          const noVerifiedEmail = newUi.messages.find(it => it.id === KRATOS_ERROR_NO_VERIFIED_EMAIL_ADDRESS)
-          if (noVerifiedEmail) {
-            await router.push(verificationUrl({ email: values.email }))
-          }
-
-          setUi(newUi)
+          setUi(result.ui as UiContainer)
         } else {
           toast(t('errors:internalError'))
         }
