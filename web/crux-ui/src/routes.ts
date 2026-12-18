@@ -163,6 +163,7 @@ export const apiDocsUrl = (params: AnchorUrlParams) => appendUrlParams(`${ROUTE_
 // auth
 export type VerificationUrlParams = {
   email?: string
+  flow?: string
   restart?: boolean
 }
 

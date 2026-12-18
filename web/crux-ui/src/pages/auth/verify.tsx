@@ -104,7 +104,7 @@ const VerifyPage = (props: VerifyProps) => {
 
   const formik = useDyoFormik({
     initialValues: {
-      email: !flowEmailSent ? (email ?? '') : null,
+      email: email ?? (!flowEmailSent ? '' : null),
       code: flowEmailSent ? (findAttributes(ui, 'code')?.value ?? '') : null,
     },
     validationSchema: !flowEmailSent ? verifyEmailSchema : verifyCodeSchema,

@@ -1,4 +1,4 @@
-FROM docker.io/oryd/kratos:v1.2.0
+FROM docker.io/oryd/kratos:v26.2.0
 
 USER root
 

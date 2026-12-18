@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/AlekSi/pointer"
-	"github.com/docker/docker/api/types"
+
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/mount"
 	"github.com/docker/docker/client"
@@ -23,7 +23,7 @@ type Container interface {
 }
 
 type DockerContainer struct {
-	container      *types.Container
+	container      *container.Summary
 	preStartHooks  *[]LifecycleFunc
 	postStartHooks *[]LifecycleFunc
 	// mountList is used by lifecycle functions
@@ -32,7 +32,7 @@ type DockerContainer struct {
 	envList []string
 }
 
-func NewDockerContainer(cont *types.Container, preStartHooks,
+func NewDockerContainer(cont *container.Summary, preStartHooks,
 	postStartHooks *[]LifecycleFunc, mountList *[]mount.Mount, envList []string,
 ) DockerContainer {
 	return DockerContainer{
@@ -95,13 +95,13 @@ func (d DockerContainer) StartWaitUntilExit(ctx context.Context, cli client.APIC
 }
 
 func execStartHooks(ctx context.Context, cli client.APIClient, name string,
-	cont *types.Container, mountList *[]mount.Mount, envList []string, hooks *[]LifecycleFunc,
+	cont *container.Summary, mountList *[]mount.Mount, envList []string, hooks *[]LifecycleFunc,
 ) error {
 	for _, hook := range *hooks {
 		if err := hook(ctx, cli,
 			ParentContainer{
 				Name:        name,
-				Container:   cont,
+				Summary:     cont,
 				MountList:   *mountList,
 				Environment: envList,
 				Logger:      nil,

@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/filters"
 	"github.com/docker/docker/api/types/image"
@@ -32,7 +31,7 @@ func DeleteContainerByName(ctx context.Context, cli client.APIClient, nameFilter
 	return deleteContainerByIDAndState(ctx, nil, matchedContainer.ID, matchedContainer.State)
 }
 
-func DeleteContainer(ctx context.Context, cont *types.Container) error {
+func DeleteContainer(ctx context.Context, cont *container.Summary) error {
 	return deleteContainerByIDAndState(ctx, nil, cont.ID, cont.State)
 }
 
@@ -94,16 +93,16 @@ func DeleteContainersByLabel(ctx context.Context, label string) error {
 }
 
 // Check the existence of containers, then return it
-func GetAllContainersByName(ctx context.Context, cli client.APIClient, nameFilter string) ([]types.Container, error) {
+func GetAllContainersByName(ctx context.Context, cli client.APIClient, nameFilter string) ([]container.Summary, error) {
 	containers, err := cli.ContainerList(ctx, containerListOptionsfilter("name", nameFilter))
 	if err != nil {
-		return []types.Container{}, err
+		return []container.Summary{}, err
 	}
 
 	return containers, nil
 }
 
-func GetAllContainers(ctx context.Context) ([]types.Container, error) {
+func GetAllContainers(ctx context.Context) ([]container.Summary, error) {
 	cli, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
 	if err != nil {
 		log.Fatal().Err(err).Send()
@@ -111,13 +110,13 @@ func GetAllContainers(ctx context.Context) ([]types.Container, error) {
 
 	containers, err := cli.ContainerList(ctx, container.ListOptions{All: true})
 	if err != nil {
-		return []types.Container{}, err
+		return []container.Summary{}, err
 	}
 
 	return containers, nil
 }
 
-func GetContainerByID(ctx context.Context, idFilter string) (*types.Container, error) {
+func GetContainerByID(ctx context.Context, idFilter string) (*container.Summary, error) {
 	cli, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
 	if err != nil {
 		log.Fatal().Err(err).Send()
@@ -144,7 +143,7 @@ func DeleteContainerByID(ctx context.Context, dog *dogger.DeploymentLogger, id s
 	return deleteContainerByIDAndState(ctx, dog, id, cont.State)
 }
 
-func GetAllContainersByLabel(ctx context.Context, label string) ([]types.Container, error) {
+func GetAllContainersByLabel(ctx context.Context, label string) ([]container.Summary, error) {
 	cli, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
 	if err != nil {
 		log.Fatal().Err(err).Send()
@@ -152,14 +151,14 @@ func GetAllContainersByLabel(ctx context.Context, label string) ([]types.Contain
 
 	containers, err := cli.ContainerList(ctx, containerListOptionsfilter("label", label))
 	if err != nil {
-		return []types.Container{}, err
+		return []container.Summary{}, err
 	}
 
 	return containers, nil
 }
 
 // Using exact match!
-func GetContainerByName(ctx context.Context, cli client.APIClient, nameFilter string) (*types.Container, error) {
+func GetContainerByName(ctx context.Context, cli client.APIClient, nameFilter string) (*container.Summary, error) {
 	containers, err := GetAllContainersByName(ctx, cli, fmt.Sprintf("^%s$", nameFilter))
 	if err != nil {
 		return nil, err
@@ -179,7 +178,7 @@ func DeleteImage(ctx context.Context, imageID string) error {
 }
 
 // Making sure there's only one, tops
-func checkOneContainer(containers []types.Container) (*types.Container, error) {
+func checkOneContainer(containers []container.Summary) (*container.Summary, error) {
 	switch len(containers) {
 	case 0:
 		return nil, nil

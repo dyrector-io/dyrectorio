@@ -1,7 +1,7 @@
 # this image is our official way of generating proto-files
 # for reproducable builds, anywhere
 # note: update this together with golang image
-FROM docker.io/library/golang:1.23-alpine3.20
+FROM docker.io/library/golang:1.27.5-alpine3.25
 
 ENV GOLANGCI_LINT_CACHE $GOPATH/cache
 ENV GOCACHE $GOPATH/cache
@@ -22,8 +22,8 @@ RUN npm i -g \
         @grpc/grpc-js \
         prettier
 
-RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.28 && \
-    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2
+RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12 && \
+    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.2
 
 COPY ./golang/Makefile /tmp/
 RUN cd /tmp && make install-go-tools && rm Makefile && chmod -R 777 $GOPATH/

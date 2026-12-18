@@ -9,8 +9,9 @@ import (
 	"testing"
 
 	"github.com/AlekSi/pointer"
-	"github.com/docker/docker/api/types"
+
 	"github.com/docker/docker/api/types/container"
+	"github.com/docker/docker/api/types/network"
 	"github.com/docker/docker/client"
 	"github.com/stretchr/testify/assert"
 
@@ -27,8 +28,8 @@ type BuilderTestCase struct {
 
 type networkMockClient struct {
 	client.APIClient
-	createResp  types.NetworkCreateResponse
-	listResp    []types.NetworkResource
+	createResp  network.CreateResponse
+	listResp    []network.Summary
 	networks    []string
 	networkMode string
 	logConfig   *container.LogConfig
@@ -36,11 +37,11 @@ type networkMockClient struct {
 	err         error
 }
 
-func (n networkMockClient) NetworkCreate(ctx context.Context, name string, netOpts types.NetworkCreate) (types.NetworkCreateResponse, error) {
+func (n networkMockClient) NetworkCreate(ctx context.Context, name string, netOpts network.CreateOptions) (network.CreateResponse, error) {
 	return n.createResp, n.err
 }
 
-func (n networkMockClient) NetworkList(ctx context.Context, listOpts types.NetworkListOptions) ([]types.NetworkResource, error) {
+func (n networkMockClient) NetworkList(ctx context.Context, listOpts network.ListOptions) ([]network.Summary, error) {
 	return n.listResp, n.err
 }
 

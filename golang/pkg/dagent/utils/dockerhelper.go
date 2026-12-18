@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/docker/docker/api/types"
+	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/events"
 	"github.com/docker/docker/client"
 
@@ -82,16 +82,16 @@ func messageToStateItem(ctx context.Context, prefix string, event *events.Messag
 		return nil, nil
 	}
 
-	container, err := dockerHelper.GetContainerByID(ctx, event.Actor.ID)
+	cont, err := dockerHelper.GetContainerByID(ctx, event.Actor.ID)
 	if err != nil {
 		return nil, err
 	}
 
-	if container == nil {
+	if cont == nil {
 		return createRemovedState(containerID), nil
 	}
 
-	newState := mapper.MapContainerState(container, prefix)
+	newState := mapper.MapContainerState(cont, prefix)
 	newState.State = containerState
 	return newState, nil
 }
@@ -102,7 +102,7 @@ func ContainerStateStream(ctx context.Context, prefix string, sendInitalStates b
 		return nil, err
 	}
 
-	var containers []types.Container
+	var containers []container.Summary
 	if sendInitalStates {
 		if prefix == "" {
 			containers, err = dockerHelper.GetAllContainers(ctx)
@@ -120,14 +120,14 @@ func ContainerStateStream(ctx context.Context, prefix string, sendInitalStates b
 func WatchContainersByPrefix(ctx context.Context,
 	cli client.APIClient,
 	prefix string,
-	initialStates []types.Container,
+	initialStates []container.Summary,
 ) (*grpc.ContainerStatusStream, error) {
 	var err error
 
 	eventChannel := make(chan []*common.ContainerStateItem)
 	errorChannel := make(chan error)
 
-	chanMessages, chanErrors := cli.Events(ctx, types.EventsOptions{})
+	chanMessages, chanErrors := cli.Events(ctx, events.ListOptions{})
 
 	go func(ctx context.Context, prefix string, chanMessages <-chan events.Message, chanErrors <-chan error) {
 		if initialStates != nil {
@@ -162,7 +162,7 @@ func WatchContainersByPrefix(ctx context.Context,
 	}, nil
 }
 
-func GetContainerByPrefixAndName(ctx context.Context, cli client.APIClient, prefix, name string) (*types.Container, error) {
+func GetContainerByPrefixAndName(ctx context.Context, cli client.APIClient, prefix, name string) (*container.Summary, error) {
 	if prefix == "" {
 		return dockerHelper.GetContainerByName(ctx, cli, name)
 	}
@@ -190,7 +190,7 @@ func DeleteContainerByPrefixAndName(ctx context.Context, prefix, name string) er
 		return err
 	}
 
-	container, err := GetContainerByPrefixAndName(ctx, cli, prefix, name)
+	cont, err := GetContainerByPrefixAndName(ctx, cli, prefix, name)
 	if err != nil {
 		if err == internalCommon.ErrContainerNotFound {
 			return nil
@@ -199,5 +199,5 @@ func DeleteContainerByPrefixAndName(ctx context.Context, prefix, name string) er
 		return fmt.Errorf("could not get container (%s, %s) to delete: %s", prefix, name, err.Error())
 	}
 
-	return dockerHelper.DeleteContainer(ctx, container)
+	return dockerHelper.DeleteContainer(ctx, cont)
 }

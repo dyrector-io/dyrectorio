@@ -1,4 +1,6 @@
 import {
+  ContinueWith,
+  ContinueWithVerificationUi,
   Identity,
   UpdateLoginFlowWithOidcMethod,
   UpdateLoginFlowWithPasswordMethod,
@@ -122,6 +124,21 @@ export type KratosLocationChangeRequiredError = {
   redirect_browser_to: string
 }
 
+const KRATOS_VERIFIED_ADDRESS_REQUIRED = 'session_verified_address_required'
+
+export type KratosVerifiedAddressRequiredError = {
+  error: {
+    id: typeof KRATOS_VERIFIED_ADDRESS_REQUIRED
+    details?: {
+      continue_with?: ContinueWith[]
+    }
+  }
+}
+
+export type LoginVerificationRequiredError = {
+  verificationFlowId: string
+}
+
 export type VerifyEmail = {
   flow: string
   csrfToken: string
@@ -200,4 +217,18 @@ export const toKratosLocationChangeRequiredError = (
   }
 
   return null
+}
+
+export const verificationFlowIdOfKratosError = (err: Error): string | null => {
+  const error = err as AxiosError<KratosVerifiedAddressRequiredError>
+
+  const resp = error.response
+  if (resp?.status !== 403 || resp.data?.error?.id !== KRATOS_VERIFIED_ADDRESS_REQUIRED) {
+    return null
+  }
+
+  const continueWith = resp.data.error.details?.continue_with?.find(it => it.action === 'show_verification_ui') as
+    ContinueWithVerificationUi | undefined
+
+  return continueWith?.flow?.id ?? null
 }

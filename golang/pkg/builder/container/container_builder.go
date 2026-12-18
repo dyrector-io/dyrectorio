@@ -6,8 +6,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
+	"slices"
 
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/filters"
 	"github.com/docker/docker/api/types/mount"
@@ -15,7 +16,6 @@ import (
 	"github.com/docker/docker/client"
 	"github.com/docker/go-connections/nat"
 	"github.com/rs/zerolog/log"
-	"golang.org/x/exp/maps"
 
 	"github.com/dyrector-io/dyrectorio/golang/internal/dogger"
 	dockerHelper "github.com/dyrector-io/dyrectorio/golang/internal/helper/docker"
@@ -389,7 +389,7 @@ func builderToDockerConfig(dc *DockerContainerBuilder) (hostConfig *container.Ho
 		}
 
 		dc.networkMap = networkCreateResult
-		dc.logInfo(fmt.Sprintf("Container network: %v", maps.Keys(dc.networkMap)))
+		dc.logInfo(fmt.Sprintf("Container network: %v", slices.Collect(maps.Keys(dc.networkMap))))
 	}
 
 	return hostConfig, containerConfig, nil
@@ -515,7 +515,7 @@ func createNetworks(dc *DockerContainerBuilder) (map[string]string, error) {
 	for _, networkName := range dc.networks {
 		filter := filters.NewArgs()
 		filter.Add("name", fmt.Sprintf("^%s$", networkName))
-		networks, err := dc.client.NetworkList(dc.ctx, types.NetworkListOptions{Filters: filter})
+		networks, err := dc.client.NetworkList(dc.ctx, network.ListOptions{Filters: filter})
 		if err != nil {
 			dc.logError(fmt.Sprintln("Failed to create network: ", err.Error()))
 			return nil, err
@@ -526,9 +526,7 @@ func createNetworks(dc *DockerContainerBuilder) (map[string]string, error) {
 			continue
 		}
 
-		networkOpts := types.NetworkCreate{
-			CheckDuplicate: true,
-		}
+		networkOpts := network.CreateOptions{}
 
 		networkResult, err := dc.client.NetworkCreate(dc.ctx, networkName, networkOpts)
 		if err != nil {
@@ -557,12 +555,12 @@ func attachNetworks(dc *DockerContainerBuilder) {
 	}
 }
 
-func execHooks(dc *DockerContainerBuilder, cont *types.Container, hooks []LifecycleFunc) error {
+func execHooks(dc *DockerContainerBuilder, cont *container.Summary, hooks []LifecycleFunc) error {
 	for _, hook := range hooks {
 		if err := hook(dc.ctx, dc.client,
 			ParentContainer{
 				Name:        dc.containerName,
-				Container:   cont,
+				Summary:     cont,
 				MountList:   dc.mountList,
 				Environment: dc.envList,
 				Logger:      &dc.logger,

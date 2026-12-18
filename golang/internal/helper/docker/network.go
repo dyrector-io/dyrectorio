@@ -4,18 +4,18 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/filters"
+	"github.com/docker/docker/api/types/network"
 	"github.com/docker/docker/client"
 	"github.com/rs/zerolog/log"
 )
 
-func GetAllNetworks(ctx context.Context) ([]types.NetworkResource, error) {
+func GetAllNetworks(ctx context.Context) ([]network.Summary, error) {
 	cli, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
 	if err != nil {
 		return nil, err
 	}
-	return cli.NetworkList(ctx, types.NetworkListOptions{})
+	return cli.NetworkList(ctx, network.ListOptions{})
 }
 
 func CreateNetwork(ctx context.Context, name, driver string) error {
@@ -24,7 +24,7 @@ func CreateNetwork(ctx context.Context, name, driver string) error {
 		return err
 	}
 
-	networks, err := cli.NetworkList(ctx, types.NetworkListOptions{
+	networks, err := cli.NetworkList(ctx, network.ListOptions{
 		Filters: filters.NewArgs(
 			filters.KeyValuePair{
 				Key:   "name",
@@ -40,9 +40,8 @@ func CreateNetwork(ctx context.Context, name, driver string) error {
 		return nil
 	}
 
-	networkCreateOptions := types.NetworkCreate{
-		CheckDuplicate: true,
-		Driver:         driver,
+	networkCreateOptions := network.CreateOptions{
+		Driver: driver,
 	}
 
 	_, err = cli.NetworkCreate(ctx, name, networkCreateOptions)

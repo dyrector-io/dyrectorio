@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/AlekSi/pointer"
-	"github.com/docker/docker/api/types"
+
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/filters"
 	"github.com/docker/docker/client"
@@ -214,7 +214,7 @@ func TestDockerContainerHelperTestSuite(t *testing.T) {
 	suite.Run(t, new(DockerContainerHelperTestSuite))
 }
 
-func getContainerByNameWithNotFoundError(ctx context.Context, cli client.APIClient, nameFilter string) (*types.Container, error) {
+func getContainerByNameWithNotFoundError(ctx context.Context, cli client.APIClient, nameFilter string) (*container.Summary, error) {
 	container, err := dockerHelper.GetContainerByName(ctx, cli, nameFilter)
 	if err != nil {
 		return nil, err
