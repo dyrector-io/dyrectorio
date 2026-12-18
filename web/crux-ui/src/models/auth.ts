@@ -219,11 +219,6 @@ export const toKratosLocationChangeRequiredError = (
   return null
 }
 
-/**
- * Kratos' require_verified_address login hook answers JSON requests with a 403,
- * which contains the verification flow it has already created (and sent the code for).
- * Returns the id of that flow, or null if the error is something else.
- */
 export const verificationFlowIdOfKratosError = (err: Error): string | null => {
   const error = err as AxiosError<KratosVerifiedAddressRequiredError>
 

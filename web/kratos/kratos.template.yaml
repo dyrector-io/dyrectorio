@@ -72,10 +72,6 @@ identity:
   schemas:
     - id: default
       url: file:///etc/config/kratos/identity.schema.json
-feature_flags:
-  # Kratos v25.4+ changed this behaviour; keep the legacy one until crux-ui is migrated.
-  # Keep failing OIDC registration fields in the 'oidc' node group (see crux-ui registrationOidcInvalid).
-  legacy_oidc_registration_node_group: true
 courier:
   smtp:
     from_name: ${FROM_NAME}
