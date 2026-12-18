@@ -72,6 +72,12 @@ identity:
   schemas:
     - id: default
       url: file:///etc/config/kratos/identity.schema.json
+feature_flags:
+  # Kratos v25.4+ changed these behaviours; keep the legacy ones until crux-ui is migrated.
+  # Unverified login: return the 4000010 form error instead of a 403 with continue_with (see crux-ui login.tsx).
+  legacy_require_verified_login_error: true
+  # Keep failing OIDC registration fields in the 'oidc' node group (see crux-ui registrationOidcInvalid).
+  legacy_oidc_registration_node_group: true
 courier:
   smtp:
     from_name: ${FROM_NAME}
