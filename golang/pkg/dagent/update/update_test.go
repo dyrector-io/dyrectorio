@@ -11,7 +11,6 @@ import (
 	"io"
 	"testing"
 
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/image"
 	"github.com/docker/docker/api/types/network"
@@ -70,15 +69,15 @@ func NewMockClient(opts ...MockClientOpt) client.APIClient {
 	return cli
 }
 
-func (d *DockerClientMock) ContainerList(ctx context.Context, opts container.ListOptions) ([]types.Container, error) {
-	imgs := []types.Container{}
+func (d *DockerClientMock) ContainerList(ctx context.Context, opts container.ListOptions) ([]container.Summary, error) {
+	imgs := []container.Summary{}
 
 	if len(opts.Filters.Get("name")) > 0 && opts.Filters.Get("name")[0] == "^own-container-update$" {
 		return imgs, nil
 	}
 
 	for i := 0; i < d.imageCount; i++ {
-		imgs = append(imgs, types.Container{
+		imgs = append(imgs, container.Summary{
 			ID:    "asd123",
 			Names: []string{"own-container"},
 			Image: d.Image,
@@ -87,7 +86,7 @@ func (d *DockerClientMock) ContainerList(ctx context.Context, opts container.Lis
 	return imgs, nil
 }
 
-func (d *DockerClientMock) ImageList(ctx context.Context, opts types.ImageListOptions) ([]image.Summary, error) {
+func (d *DockerClientMock) ImageList(ctx context.Context, opts image.ListOptions) ([]image.Summary, error) {
 	if d.denyImageExistence {
 		return []image.Summary{}, nil
 	}
@@ -96,13 +95,13 @@ func (d *DockerClientMock) ImageList(ctx context.Context, opts types.ImageListOp
 	}, nil
 }
 
-func (d *DockerClientMock) ImageInspectWithRaw(ctx context.Context, image string) (types.ImageInspect, []byte, error) {
-	return types.ImageInspect{
+func (d *DockerClientMock) ImageInspect(ctx context.Context, imageName string, _ ...client.ImageInspectOption) (image.InspectResponse, error) {
+	return image.InspectResponse{
 		ID: "docker.io/library/nginx:latest",
-	}, []byte{}, nil
+	}, nil
 }
 
-func (d *DockerClientMock) ImagePull(ctx context.Context, image string, opts types.ImagePullOptions) (io.ReadCloser, error) {
+func (d *DockerClientMock) ImagePull(ctx context.Context, imageName string, opts image.PullOptions) (io.ReadCloser, error) {
 	if d.denyImageExistence {
 		return io.NopCloser(bytes.NewBuffer([]byte{})), errdefs.NotFound(fmt.Errorf("Error from unit test"))
 	}
@@ -113,9 +112,9 @@ func (d *DockerClientMock) ContainerRename(ctx context.Context, container, newCo
 	return nil
 }
 
-func (d *DockerClientMock) ContainerInspect(ctx context.Context, cont string) (types.ContainerJSON, error) {
-	return types.ContainerJSON{
-		ContainerJSONBase: &types.ContainerJSONBase{
+func (d *DockerClientMock) ContainerInspect(ctx context.Context, cont string) (container.InspectResponse, error) {
+	return container.InspectResponse{
+		ContainerJSONBase: &container.ContainerJSONBase{
 			HostConfig: &container.HostConfig{
 				RestartPolicy: container.RestartPolicy{
 					Name: "always",
@@ -138,8 +137,8 @@ type DockerClientErrMock struct {
 	client.APIClient
 }
 
-func (d *DockerClientErrMock) ContainerList(ctx context.Context, opts container.ListOptions) ([]types.Container, error) {
-	return []types.Container{{}}, errors.New("test error")
+func (d *DockerClientErrMock) ContainerList(ctx context.Context, opts container.ListOptions) ([]container.Summary, error) {
+	return []container.Summary{{}}, errors.New("test error")
 }
 
 var defaultUpdateOptions = grpc.UpdateOptions{

@@ -10,16 +10,17 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"mime/multipart"
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
 	"github.com/na4ma4/go-permbits"
 	"github.com/rs/zerolog/log"
-	"golang.org/x/exp/maps"
 
 	v1 "github.com/dyrector-io/dyrectorio/golang/api/v1"
 	internalCommon "github.com/dyrector-io/dyrectorio/golang/internal/common"
@@ -41,8 +42,8 @@ import (
 	"github.com/dyrector-io/dyrectorio/protobuf/go/agent"
 	"github.com/dyrector-io/dyrectorio/protobuf/go/common"
 
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
+	"github.com/docker/docker/api/types/events"
 	"github.com/docker/docker/api/types/filters"
 	"github.com/docker/docker/api/types/mount"
 	"github.com/docker/docker/client"
@@ -108,7 +109,7 @@ func WriteContainerFile(ctx context.Context, cli *client.Client,
 	log.Debug().Int64("bytes", tarHeader.Size).Str("path", filepath.Join(meta.FilePath, filename)).Msg("Writing file")
 	reader := bytes.NewReader(buf.Bytes())
 
-	err := cli.CopyToContainer(ctx, cont, meta.FilePath, reader, types.CopyToContainerOptions{})
+	err := cli.CopyToContainer(ctx, cont, meta.FilePath, reader, container.CopyToContainerOptions{})
 	return err
 }
 
@@ -258,7 +259,7 @@ func waitForContainer(
 		timeoutCtx, cancel := context.WithTimeout(ctx, time.Duration(timeoutSeconds)*time.Second)
 		defer cancel()
 
-		chanMessages, chanErrors := cli.Events(timeoutCtx, types.EventsOptions{
+		chanMessages, chanErrors := cli.Events(timeoutCtx, events.ListOptions{
 			Filters: filters.NewArgs(
 				filters.KeyValuePair{
 					Key:   TypeContainer,
@@ -726,7 +727,7 @@ func GetImageLabels(expandedImageName string) (map[string]string, error) {
 		panic(err)
 	}
 
-	res, _, err := cli.ImageInspectWithRaw(ctx, expandedImageName)
+	res, err := cli.ImageInspect(ctx, expandedImageName)
 	if res.Config != nil && res.Config.Labels != nil {
 		return res.Config.Labels, err
 	}
@@ -794,7 +795,7 @@ func SecretList(ctx context.Context, prefix, name string) ([]string, error) {
 			return []string{}, fmt.Errorf("could not read secrets, aborting: %w", err)
 		}
 
-		return maps.Keys(secrets), nil
+		return slices.Collect(maps.Keys(secrets)), nil
 	}
 
 	cli, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
@@ -970,7 +971,7 @@ func ContainerLog(ctx context.Context, request *agent.ContainerLogRequest) (*grp
 			return nil, err
 		}
 
-		self = &types.Container{}
+		self = &container.Summary{}
 	}
 
 	prefix := request.Container.Prefix

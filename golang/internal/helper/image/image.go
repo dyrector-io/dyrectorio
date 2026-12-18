@@ -16,12 +16,12 @@ import (
 	"github.com/dyrector-io/dyrectorio/golang/internal/util"
 	"github.com/dyrector-io/dyrectorio/protobuf/go/agent"
 
-	"github.com/docker/distribution/reference"
+	cerrdefs "github.com/containerd/errdefs"
+	"github.com/distribution/reference"
 	"github.com/docker/docker/api/types/filters"
 	"github.com/docker/docker/api/types/image"
 	"github.com/docker/docker/api/types/registry"
 	"github.com/docker/docker/client"
-	"github.com/docker/docker/errdefs"
 	"github.com/google/go-containerregistry/pkg/authn"
 	"github.com/google/go-containerregistry/pkg/crane"
 	"github.com/google/go-containerregistry/pkg/v1/remote/transport"
@@ -255,7 +255,7 @@ func pullImage(ctx context.Context, cli client.APIClient, imageName, encodedAuth
 
 	responseBody, err := cli.ImagePull(ctx, imageName, options)
 	if err != nil {
-		if errdefs.IsSystem(err) && strings.Contains(err.Error(), "manifest unknown") {
+		if cerrdefs.IsInternal(err) && strings.Contains(err.Error(), "manifest unknown") {
 			return nil, ErrImageNotFound
 		}
 		return nil, err
@@ -302,9 +302,9 @@ func CustomImagePull(ctx context.Context, cli client.APIClient,
 // check local and remote registry for container image and do digest comparison
 func checkRemote(ctx context.Context, check remoteCheck) (err error) {
 	localImageNotFound := false
-	insp, _, err := check.Client.ImageInspectWithRaw(ctx, check.DistributionRef.String())
+	insp, err := check.Client.ImageInspect(ctx, check.DistributionRef.String())
 	if err != nil {
-		if errdefs.IsNotFound(err) {
+		if cerrdefs.IsNotFound(err) {
 			localImageNotFound = true
 		} else {
 			return err

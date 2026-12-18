@@ -7,8 +7,8 @@ import (
 	"net"
 	"strings"
 
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/filters"
+	"github.com/docker/docker/api/types/network"
 	"github.com/docker/docker/client"
 	"github.com/rs/zerolog/log"
 
@@ -153,7 +153,7 @@ func EnsureNetworkExists(state *State) {
 	filter.Add("name", fmt.Sprintf("^%s$", state.SettingsFile.Network))
 
 	networks, err := cli.NetworkList(context.Background(),
-		types.NetworkListOptions{
+		network.ListOptions{
 			Filters: filter,
 		})
 	if err != nil {
@@ -161,7 +161,7 @@ func EnsureNetworkExists(state *State) {
 	}
 
 	if len(networks) == 0 {
-		opts := types.NetworkCreate{
+		opts := network.CreateOptions{
 			Driver: containerNetDriver,
 		}
 
