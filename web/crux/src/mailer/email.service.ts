@@ -3,7 +3,6 @@ import { ConfigService } from '@nestjs/config'
 import { createTransport, SendMailOptions, Transporter } from 'nodemailer'
 import { parseConnectionUrl } from 'nodemailer/lib/shared'
 import SMTPConnection from 'nodemailer/lib/smtp-connection'
-import SMTPTransport from 'nodemailer/lib/smtp-transport'
 
 @Injectable()
 export default class EmailService {
@@ -13,7 +12,7 @@ export default class EmailService {
 
   constructor(configService: ConfigService) {
     const transport = EmailService.smtpUriToTransport(configService.getOrThrow('SMTP_URI'))
-    const defaults: SMTPTransport.Options = {
+    const defaults: SendMailOptions = {
       from: {
         address: configService.get('FROM_EMAIL'),
         name: configService.get('FROM_NAME'),

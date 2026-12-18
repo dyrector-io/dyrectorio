@@ -1,5 +1,4 @@
-import { Injectable } from '@nestjs/common'
-import { ExecutionContext } from '@nestjs/common/interfaces'
+import { ExecutionContext, Injectable } from '@nestjs/common'
 import { AuditLogRequestMethodEnum } from '@prisma/client'
 import TeamRepository from 'src/app/team/team.repository'
 import { AuditLogLevelOptions, AuditLogTeamSlugProvider } from 'src/decorators/audit-logger.decorator'

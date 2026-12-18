@@ -1,6 +1,6 @@
 import { Cache } from 'cache-manager'
 import { JWT } from 'google-auth-library'
-import { GetAccessTokenResponse } from 'google-auth-library/build/src/auth/oauth2client'
+import { GetAccessTokenResponse } from 'google-auth-library/build/src/auth/authclient'
 import { CruxUnauthorizedException } from 'src/exception/crux-exception'
 import { getRegistryApiException } from 'src/exception/registry-exception'
 import { RegistryImageWithTags } from '../registry.message'

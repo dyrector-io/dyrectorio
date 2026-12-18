@@ -4,8 +4,7 @@ import { PrismaTransactionClient } from './domain/utils'
 import PrismaService from './services/prisma.service'
 import { decryptChaCha20, encryptChaCha20, generateChacha20Key } from './shared/chacha'
 
-const AVAILABLE_COMMANDS = ['generate', 'migrate', 'rotate'] as const
-export type EncryptionCommand = (typeof AVAILABLE_COMMANDS)[number]
+export type EncryptionCommand = 'generate' | 'migrate' | 'rotate'
 
 type MigratedRegistryToken = {
   id: string
@@ -14,7 +13,7 @@ type MigratedRegistryToken = {
 
 type EncryptedRegistryToken = {
   id: string
-  token?: Buffer
+  token?: Uint8Array<ArrayBuffer>
 }
 
 type MigratedStorageCredential = {
@@ -25,8 +24,8 @@ type MigratedStorageCredential = {
 
 type EncryptedStorageCredential = {
   id: string
-  accessKey?: Buffer
-  secretKey?: Buffer
+  accessKey?: Uint8Array<ArrayBuffer>
+  secretKey?: Uint8Array<ArrayBuffer>
 }
 
 const updateRegistries = async (prisma: PrismaTransactionClient, registries: EncryptedRegistryToken[]) => {

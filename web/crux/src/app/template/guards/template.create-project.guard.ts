@@ -1,5 +1,4 @@
-import { Injectable } from '@nestjs/common'
-import { CanActivate, ExecutionContext } from '@nestjs/common/interfaces'
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import TeamRepository from 'src/app/team/team.repository'
 import { identityOfRequest } from 'src/app/token/jwt-auth.guard'
 import { CreateProjectFromTemplateDto } from '../template.dto'

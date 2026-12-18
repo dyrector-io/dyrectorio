@@ -1,7 +1,6 @@
-/* eslint-disable no-await-in-loop, no-constant-condition */
+/* eslint-disable no-await-in-loop */
 import { Prisma, PrismaClient } from '@prisma/client'
 import { randomBytes } from 'crypto'
-import { JsonNull } from 'prisma'
 import { MonoTypeOperatorFunction, Observer, Subject, Subscription, TapObserver, concatMap, of, pipe, tap } from 'rxjs'
 import { Timestamp } from 'src/grpc/google/protobuf/timestamp'
 
@@ -83,17 +82,17 @@ export const typedQuery =
   <U extends T>(query: U): U =>
     query
 
-export const toPrismaJson = <T>(val: T): T | JsonNull => {
+export const toPrismaJson = <T>(val: T): T => {
   if (!val) {
-    return Prisma.JsonNull
+    return Prisma.JsonNull as T
   }
 
   return val
 }
 
-export const toPrismaJsonArray = <T>(val: T): T | JsonNull => {
+export const toPrismaJsonArray = <T>(val: T): T => {
   if (!Array.isArray(val)) {
-    return Prisma.JsonNull
+    return Prisma.JsonNull as T
   }
 
   return val

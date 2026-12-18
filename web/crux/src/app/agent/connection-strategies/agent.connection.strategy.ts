@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, forwardRef } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { JwtService } from '@nestjs/jwt'
-import { Node } from 'prisma/prisma-client'
+import { Node } from '@prisma/client'
 import { Agent, AgentOptions } from 'src/domain/agent'
 import { AgentToken } from 'src/domain/agent-token'
 import { NodeWithToken } from 'src/domain/node'

@@ -1,7 +1,6 @@
 import { forwardRef, Module } from '@nestjs/common'
 import EncryptionService from 'src/services/encryption.service'
 import KratosService from 'src/services/kratos.service'
-import PrismaService from 'src/services/prisma.service'
 import AuditLoggerModule from '../audit.logger/audit.logger.module'
 import ContainerModule from '../container/container.module'
 import EditorModule from '../editor/editor.module'
@@ -15,15 +14,7 @@ import ImageService from './image.service'
 @Module({
   imports: [RegistryModule, EditorModule, forwardRef(() => ContainerModule), AuditLoggerModule],
   exports: [ImageService, ImageMapper],
-  providers: [
-    PrismaService,
-    ImageService,
-    ImageMapper,
-    TeamRepository,
-    RegistryMapper,
-    KratosService,
-    EncryptionService,
-  ],
+  providers: [ImageService, ImageMapper, TeamRepository, RegistryMapper, KratosService, EncryptionService],
   controllers: [ImageHttpController],
 })
 export default class ImageModule {}

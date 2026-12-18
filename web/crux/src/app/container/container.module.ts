@@ -1,5 +1,5 @@
 import { forwardRef, Module } from '@nestjs/common'
-import PrismaService from 'src/services/prisma.service'
+import KratosService from 'src/services/kratos.service'
 import AgentModule from '../agent/agent.module'
 import AuditLoggerModule from '../audit.logger/audit.logger.module'
 import ConfigBundleModule from '../config.bundle/config.bundle.module'
@@ -28,7 +28,7 @@ import ContainerMapper from './container.mapper'
   exports: [ContainerMapper, ContainerConfigService],
   controllers: [ContainerConfigHttpController],
   providers: [
-    PrismaService,
+    KratosService,
     ContainerMapper,
     ContainerConfigService,
     ContainerConfigDomainEventListener,

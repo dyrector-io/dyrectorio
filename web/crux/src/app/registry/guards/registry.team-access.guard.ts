@@ -1,5 +1,4 @@
-import { Injectable } from '@nestjs/common'
-import { CanActivate, ExecutionContext } from '@nestjs/common/interfaces'
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 import { authStrategyOfContext, identityOfRequest } from 'src/app/token/jwt-auth.guard'
 import { RegistryTokenPayload } from 'src/domain/registry-token'

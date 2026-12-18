@@ -1,7 +1,6 @@
 import { HttpModule } from '@nestjs/axios'
 import { forwardRef, Module } from '@nestjs/common'
 import KratosService from 'src/services/kratos.service'
-import PrismaService from 'src/services/prisma.service'
 import AuditLoggerModule from '../audit.logger/audit.logger.module'
 import ContainerModule from '../container/container.module'
 import DeployModule from '../deploy/deploy.module'
@@ -16,6 +15,6 @@ import ConfigBundleService from './config.bundle.service'
   imports: [HttpModule, TeamModule, AuditLoggerModule, EditorModule, DeployModule, forwardRef(() => ContainerModule)],
   exports: [ConfigBundleMapper, ConfigBundleService],
   controllers: [ConfigBundlesHttpController],
-  providers: [ConfigBundleService, PrismaService, ConfigBundleMapper, TeamRepository, KratosService],
+  providers: [ConfigBundleService, ConfigBundleMapper, TeamRepository, KratosService],
 })
 export default class ConfigBundleModule {}

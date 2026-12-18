@@ -5,7 +5,6 @@ import NotificationTemplateBuilder from 'src/builders/notification.template.buil
 import { CruxJwtModule } from 'src/config/jwt.config'
 import DomainNotificationService from 'src/services/domain.notification.service'
 import KratosService from 'src/services/kratos.service'
-import PrismaService from 'src/services/prisma.service'
 import ContainerModule from '../container/container.module'
 import DeployModule from '../deploy/deploy.module'
 import ImageModule from '../image/image.module'
@@ -26,7 +25,6 @@ import AgentService from './agent.service'
   controllers: [AgentController],
   providers: [
     AgentService,
-    PrismaService,
     TeamRepository,
     NotificationTemplateBuilder,
     DomainNotificationService,

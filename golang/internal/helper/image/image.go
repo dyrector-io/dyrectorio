@@ -190,7 +190,8 @@ func Pull(ctx context.Context, cli client.APIClient, logger io.StringWriter, exp
 					fmt.Sprintf("Image: %s %s  %0.2f%%",
 						pullResult.ID,
 						pullResult.Status,
-						float64(pullResult.ProgressDetail.Current)/float64(pullResult.ProgressDetail.Total)*100)) //nolint:mnd
+						float64(pullResult.ProgressDetail.Current)/float64(pullResult.ProgressDetail.Total)*100), //nolint:mnd
+				)
 				lastLog = time.Now()
 			} else {
 				_, logErr = logger.WriteString(fmt.Sprintf("Image: %s %s", pullResult.ID, pullResult.Status))
@@ -275,7 +276,7 @@ func CustomImagePull(ctx context.Context, cli client.APIClient,
 	if imagePriority != ForcePull {
 		useLocalImage, localImageErr := shouldUseLocalImage(ctx, cli, distributionRef, encodedAuth, imagePriority == PreferLocal)
 		if localImageErr != nil {
-			return err
+			return localImageErr
 		}
 
 		if useLocalImage {

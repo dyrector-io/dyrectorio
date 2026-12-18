@@ -30,8 +30,8 @@ export const subscriptionOfContext = (context: ExecutionContext): WsSubscription
   return sub
 }
 
-const SocketSubscription = createParamDecorator(
-  (_: unknown, context: ExecutionContext): WsSubscription => subscriptionOfContext(context),
+const SocketSubscription = createParamDecorator((_: unknown, context: ExecutionContext): WsSubscription =>
+  subscriptionOfContext(context),
 )
 
 export default SocketSubscription

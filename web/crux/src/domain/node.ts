@@ -1,4 +1,4 @@
-import { Node, NodeToken } from 'prisma/prisma-client'
+import { Node, NodeToken } from '@prisma/client'
 
 export type BasicNode = Pick<Node, 'id' | 'name' | 'type'>
 

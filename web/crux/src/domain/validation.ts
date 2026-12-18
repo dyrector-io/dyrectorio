@@ -406,7 +406,6 @@ const testRules = (rules: [string, EnvironmentRule][], arr: UniqueKeyValue[], fi
   return null
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const createInstancesSchema = (instanceValidation: Record<string, ImageValidation>) =>
   yup
     .array(
