@@ -42,7 +42,7 @@ linters:
   settings:
     exhaustive:
       default-signifies-exhaustive: true
-      explicit-exhaustive-switch: true
+      explicit-exhaustive: true
     depguard:
       rules:
         logblock:

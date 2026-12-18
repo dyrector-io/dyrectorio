@@ -54,7 +54,7 @@ func NotifyOnce(name string, notifyFunc func()) {
 
 	notificationPath := path.Join(targetDir, CLIDirName, "."+name)
 	if _, err := os.Stat(notificationPath); err != nil {
-		err = os.WriteFile(notificationPath, []byte{}, permbits.UserAll)
+		err = os.WriteFile(notificationPath, []byte{}, permbits.UserReadWrite)
 		if err != nil {
 			log.Trace().Err(err).Msgf("cache folder is not available to store temporary info")
 		}
