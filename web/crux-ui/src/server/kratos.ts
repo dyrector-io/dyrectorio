@@ -1,4 +1,4 @@
-import { HEADER_SET_COOKIE } from '@app/const'
+import { ATTRIB_OIDC_PROVIDER, HEADER_SET_COOKIE } from '@app/const'
 import { DEFAULT_SERVICE_INFO, IdentityPublicMetadata, ServiceInfo } from '@app/models'
 import {
   Configuration,
@@ -8,6 +8,7 @@ import {
   MetadataApi,
   RegistrationFlow,
   Session,
+  UiNodeInputAttributes,
   VerifiableIdentityAddress,
 } from '@ory/kratos-client'
 import http from 'http'
@@ -164,7 +165,20 @@ export type IncomingMessageWithSession = http.IncomingMessage & {
 export const assambleKratosRecoveryUrl = (flow: string, code: string): string =>
   `${process.env.KRATOS_URL}/self-service/recovery?flow=${flow}&code=${code}`
 
-export const registrationOidcInvalid = (flow: RegistrationFlow) =>
-  flow.ui.nodes.some(it => it.group === 'oidc' && it.messages.length > 0)
+// Kratos text id of the "Continue" label (InfoSelfServiceRegistrationContinue)
+const KRATOS_INFO_REGISTRATION_CONTINUE = 1040003
+
+export const registrationOidcInvalid = (flow: RegistrationFlow) => {
+  const { nodes } = flow.ui
+
+  const continueWithProvider = nodes.some(
+    it =>
+      it.group === 'oidc' &&
+      (it.attributes as UiNodeInputAttributes).name === ATTRIB_OIDC_PROVIDER &&
+      it.meta.label?.id === KRATOS_INFO_REGISTRATION_CONTINUE,
+  )
+
+  return continueWithProvider && nodes.some(it => it.messages.length > 0)
+}
 
 export default kratos
