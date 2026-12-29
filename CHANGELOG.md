@@ -1,6 +1,74 @@
 # CHANGELOG
 
 
+<a name="0.16.0"></a>
+## [0.16.0](https://github.com/dyrector-io/dyrectorio/compare/0.15.4...0.16.0) (2026-12-29)
+
+### Chore
+
+* golang update ([#1154](https://github.com/dyrector-io/dyrectorio/issues/1154))
+* update kratos to v26.2.0 ([#1153](https://github.com/dyrector-io/dyrectorio/issues/1153))
+* **(crux):** update packages ([#1152](https://github.com/dyrector-io/dyrectorio/issues/1152))
+* **(crux-ui):** update packages ([#1151](https://github.com/dyrector-io/dyrectorio/issues/1151))
+* **(crux-ui):** upgrade eslint ([#1129](https://github.com/dyrector-io/dyrectorio/issues/1129))
+* upgrade traefik to the latest in the same major version ([#1121](https://github.com/dyrector-io/dyrectorio/issues/1121))
+
+### Feat
+
+* add deployed at column for deployment lists ([#1150](https://github.com/dyrector-io/dyrectorio/issues/1150))
+* **(web):** secret volume type ([#1145](https://github.com/dyrector-io/dyrectorio/issues/1145))
+* **(web):** add container name template ([#1142](https://github.com/dyrector-io/dyrectorio/issues/1142))
+* **(crux-ui):** ignore default tag in version order ([#1140](https://github.com/dyrector-io/dyrectorio/issues/1140))
+* bitwarden cli baked in for secret fan-out  ([#1124](https://github.com/dyrector-io/dyrectorio/issues/1124))
+* version ordering ([#1115](https://github.com/dyrector-io/dyrectorio/issues/1115))
+* **(web):** show updated tags in the instances list ([#1113](https://github.com/dyrector-io/dyrectorio/issues/1113))
+* **(web):** further qol changes ([#1112](https://github.com/dyrector-io/dyrectorio/issues/1112))
+* **(web):** various qol and fixes ([#1106](https://github.com/dyrector-io/dyrectorio/issues/1106))
+* add docker cpu and memory limits ([#1102](https://github.com/dyrector-io/dyrectorio/issues/1102))
+* **(crux-ui):** proper image tag ordering ([#1103](https://github.com/dyrector-io/dyrectorio/issues/1103))
+* nginx proxy headers security fine-tuning ([#1093](https://github.com/dyrector-io/dyrectorio/issues/1093))
+* **(crux-ui):** various qol changes ([#1097](https://github.com/dyrector-io/dyrectorio/issues/1097))
+* **(crux-ui):** add navigation from deployment to its bundles ([#1096](https://github.com/dyrector-io/dyrectorio/issues/1096))
+* **(crux-ui):** add confirmation dialog for redeploying deployments with successful status ([#1095](https://github.com/dyrector-io/dyrectorio/issues/1095))
+* add replicas & healthcheck extensions ([#1083](https://github.com/dyrector-io/dyrectorio/issues/1083))
+* add env variable to disable team creation ([#1071](https://github.com/dyrector-io/dyrectorio/issues/1071))
+
+### Fix
+
+* metrics, external portbinding in k8s ([#1146](https://github.com/dyrector-io/dyrectorio/issues/1146))
+* ingress headers and container name template ([#1144](https://github.com/dyrector-io/dyrectorio/issues/1144))
+* **(agent):** secret counter, catch no-op early ([#1138](https://github.com/dyrector-io/dyrectorio/issues/1138))
+* **(crux-ui):** bump version to fix CVE ([#1139](https://github.com/dyrector-io/dyrectorio/issues/1139))
+* typo in CONTRIBUTING.md ([#1136](https://github.com/dyrector-io/dyrectorio/issues/1136))
+* **(crux):** vulnerabilities ([#1135](https://github.com/dyrector-io/dyrectorio/issues/1135))
+* **(crux):** node api get containers documnetation ([#1132](https://github.com/dyrector-io/dyrectorio/issues/1132))
+* **(crux):** vulnerabilities ([#1130](https://github.com/dyrector-io/dyrectorio/issues/1130))
+* agent vault, locking, timing, errors, logs ([#1131](https://github.com/dyrector-io/dyrectorio/issues/1131))
+* **(crux-ui):** handling null instance secrets ([#1127](https://github.com/dyrector-io/dyrectorio/issues/1127))
+* **(crux):** deleting container configs ([#1120](https://github.com/dyrector-io/dyrectorio/issues/1120))
+* **(crux):** detecting grpc disconnect ([#1123](https://github.com/dyrector-io/dyrectorio/issues/1123))
+* **(cli):** update traefik version to 2.11 ([#1119](https://github.com/dyrector-io/dyrectorio/issues/1119))
+* instance config merge ([#1117](https://github.com/dyrector-io/dyrectorio/issues/1117))
+* dependencies ([#1114](https://github.com/dyrector-io/dyrectorio/issues/1114))
+* **(crux):** copying deployment config ([#1108](https://github.com/dyrector-io/dyrectorio/issues/1108))
+* **(crux):** agent version detection ([#1107](https://github.com/dyrector-io/dyrectorio/issues/1107))
+* **(web):** copying bundles during version increment ([#1092](https://github.com/dyrector-io/dyrectorio/issues/1092))
+* **(crux):** copying a deployment with bundles ([#1091](https://github.com/dyrector-io/dyrectorio/issues/1091))
+* **(crux):** merging deployment config ([#1089](https://github.com/dyrector-io/dyrectorio/issues/1089))
+* **(web):** package deployment creation ([#1079](https://github.com/dyrector-io/dyrectorio/issues/1079))
+* concineience script docker copose command fix ([#1082](https://github.com/dyrector-io/dyrectorio/issues/1082))
+* **(web):** deployment config validation ([#1075](https://github.com/dyrector-io/dyrectorio/issues/1075))
+* **(crux-ui):** secrets key value crash ([#1074](https://github.com/dyrector-io/dyrectorio/issues/1074))
+* **(crux-ui):** deleting non required secrets ([#1073](https://github.com/dyrector-io/dyrectorio/issues/1073))
+* environment merging ([#1070](https://github.com/dyrector-io/dyrectorio/issues/1070))
+* bundle secret key duplication ([#1069](https://github.com/dyrector-io/dyrectorio/issues/1069))
+* various secret related errors ([#1068](https://github.com/dyrector-io/dyrectorio/issues/1068))
+
+### Refactor
+
+* **(agent):** vault temp folder, timeout, retry ([#1137](https://github.com/dyrector-io/dyrectorio/issues/1137))
+
+
 <a name="0.15.4"></a>
 ## [0.15.4](https://github.com/dyrector-io/dyrectorio/compare/0.15.3...0.15.4) (2025-05-11)
 
