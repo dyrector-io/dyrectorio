@@ -21,7 +21,6 @@ import (
 	"github.com/stretchr/testify/assert"
 
 	"github.com/dyrector-io/dyrectorio/golang/internal/helper/image"
-	imageHelper "github.com/dyrector-io/dyrectorio/golang/internal/helper/image"
 	"github.com/dyrector-io/dyrectorio/golang/pkg/cli"
 )
 
@@ -38,13 +37,13 @@ func TestPullImage(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for _, image := range images {
-		cli.ImageRemove(context.Background(), image.ID, dockerImage.RemoveOptions{
+	for _, img := range images {
+		cli.ImageRemove(context.Background(), img.ID, dockerImage.RemoveOptions{
 			Force: true,
 		})
 	}
 
-	err = imageHelper.Pull(context.Background(), cli, nil, nginxImage, "")
+	err = image.Pull(context.Background(), cli, nil, nginxImage, "")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -12,7 +12,7 @@ import (
 	smv1 "github.com/prometheus-operator/prometheus-operator/pkg/client/applyconfiguration/monitoring/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
-	metav1apply "k8s.io/client-go/applyconfigurations/meta/v1"
+	acv1 "k8s.io/client-go/applyconfigurations/meta/v1"
 )
 
 type ServiceMonitor struct {
@@ -76,7 +76,7 @@ func (sm *ServiceMonitor) Deploy(namespace, serviceName string, metricParams v1.
 		WithSpec(smv1.ServiceMonitorSpec().
 			WithEndpoints(endpoint).
 			WithSelector(
-				metav1apply.LabelSelector().WithMatchLabels(map[string]string{
+				acv1.LabelSelector().WithMatchLabels(map[string]string{
 					"app": serviceName,
 				}),
 			))

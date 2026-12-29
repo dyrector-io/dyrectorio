@@ -17,7 +17,7 @@ import (
 	"github.com/dyrector-io/dyrectorio/golang/pkg/dagent/utils"
 	"github.com/dyrector-io/dyrectorio/protobuf/go/agent"
 
-	cerrdefs "github.com/containerd/errdefs"
+	errdefs "github.com/containerd/errdefs"
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/mount"
 	"github.com/docker/docker/client"
@@ -251,11 +251,11 @@ func RewriteUpdateErrors(err error) (newErr error) {
 		return nil
 	}
 
-	if cerrdefs.IsNotFound(err) || cerrdefs.IsUnknown(err) || strings.Contains(err.Error(), "manifest unknown") {
+	if errdefs.IsNotFound(err) || errdefs.IsUnknown(err) || strings.Contains(err.Error(), "manifest unknown") {
 		newErr = ErrUpdateImageNotFound
 	}
 
-	if cerrdefs.IsUnauthorized(err) {
+	if errdefs.IsUnauthorized(err) {
 		newErr = ErrUpdateUnauthorized
 	}
 

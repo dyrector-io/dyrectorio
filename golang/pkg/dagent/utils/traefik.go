@@ -109,7 +109,8 @@ func GetRules(containerConfig *v1.ContainerConfig, instanceConfig *v1.InstanceCo
 			ContainerName:  containerConfig.Container,
 			Prefix:         prefix,
 			DomainFallback: cfg.RootDomain,
-		})
+		},
+	)
 
 	if host != "" {
 		rules = append(rules, fmt.Sprintf("Host(%#q)", host))

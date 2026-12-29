@@ -16,7 +16,7 @@ import (
 	"github.com/dyrector-io/dyrectorio/golang/internal/util"
 	"github.com/dyrector-io/dyrectorio/protobuf/go/agent"
 
-	cerrdefs "github.com/containerd/errdefs"
+	"github.com/containerd/errdefs"
 	"github.com/distribution/reference"
 	"github.com/docker/docker/api/types/filters"
 	"github.com/docker/docker/api/types/image"
@@ -255,7 +255,7 @@ func pullImage(ctx context.Context, cli client.APIClient, imageName, encodedAuth
 
 	responseBody, err := cli.ImagePull(ctx, imageName, options)
 	if err != nil {
-		if cerrdefs.IsInternal(err) && strings.Contains(err.Error(), "manifest unknown") {
+		if errdefs.IsInternal(err) && strings.Contains(err.Error(), "manifest unknown") {
 			return nil, ErrImageNotFound
 		}
 		return nil, err
@@ -304,7 +304,7 @@ func checkRemote(ctx context.Context, check remoteCheck) (err error) {
 	localImageNotFound := false
 	insp, err := check.Client.ImageInspect(ctx, check.DistributionRef.String())
 	if err != nil {
-		if cerrdefs.IsNotFound(err) {
+		if errdefs.IsNotFound(err) {
 			localImageNotFound = true
 		} else {
 			return err

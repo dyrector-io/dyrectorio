@@ -166,7 +166,8 @@ func getCruxEnvs(state *State, args *ArgsFlags) []string {
 
 	// this is a pipeline configuration
 	if !args.CruxDisabled && args.FullyContainerized {
-		envs = append(envs,
+		envs = append(
+			envs,
 			fmt.Sprintf("CRUX_AGENT_IMAGE=%s", "latest"),
 		)
 	}
@@ -175,7 +176,8 @@ func getCruxEnvs(state *State, args *ArgsFlags) []string {
 	if args.LocalAgent {
 		cruxAgentAddr = fmt.Sprintf("%s:%d", host, state.SettingsFile.CruxAgentGrpcPort)
 	}
-	envs = append(envs,
+	envs = append(
+		envs,
 		fmt.Sprintf("TZ=%s", state.SettingsFile.TimeZone),
 		fmt.Sprintf("NODE_ENV=%s", "development"),
 		fmt.Sprintf("LOG_LEVEL=%s", "debug"),
@@ -239,7 +241,8 @@ func GetCruxUI(state *State, args *ArgsFlags) containerbuilder.Builder {
 		WithLabels(map[string]string{
 			"traefik.enable": "true",
 			"traefik.http.routers.crux-ui.rule": RenderTraefikHostRules(
-				append(args.Hosts, traefikHost, state.InternalHostDomain, state.Traefik.Name)...),
+				append(args.Hosts, traefikHost, state.InternalHostDomain, state.Traefik.Name)...,
+			),
 			"traefik.http.routers.crux-ui.entrypoints":               "web",
 			"traefik.http.services.crux-ui.loadbalancer.server.port": fmt.Sprintf("%d", defaultCruxUIPort),
 			"com.docker.compose.project":                             args.Prefix,
