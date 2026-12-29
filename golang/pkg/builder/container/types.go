@@ -5,7 +5,8 @@ import (
 	"fmt"
 
 	"github.com/AlekSi/pointer"
-	"github.com/docker/docker/api/types"
+
+	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/mount"
 	"github.com/docker/docker/client"
 
@@ -41,7 +42,7 @@ type PortRangeBinding struct {
 
 type ParentContainer struct {
 	Logger *dogger.LogWriter
-	*types.Container
+	*container.Summary
 	Name        string
 	MountList   []mount.Mount
 	Environment []string

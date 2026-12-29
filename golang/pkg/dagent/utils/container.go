@@ -8,8 +8,8 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
+	"github.com/docker/docker/api/types/image"
 	"github.com/docker/docker/api/types/mount"
 	"github.com/docker/docker/client"
 
@@ -116,7 +116,7 @@ func ExecTraefik(ctx context.Context, traefikDeployReq TraefikDeployRequest, cfg
 	return err
 }
 
-func GetOwnContainer(ctx context.Context, cli client.APIClient) (*types.Container, error) {
+func GetOwnContainer(ctx context.Context, cli client.APIClient) (*container.Summary, error) {
 	hostname := os.Getenv("HOSTNAME")
 
 	log.Info().Str("hostname", hostname).Msg("Getting self by hostname")
@@ -155,16 +155,16 @@ func GetOwnContainer(ctx context.Context, cli client.APIClient) (*types.Containe
 	return nil, fmt.Errorf("failed to find parent container: %w", &UnknownContainerError{})
 }
 
-func GetOwnContainerImage(cli client.APIClient) (*types.ImageInspect, error) {
+func GetOwnContainerImage(cli client.APIClient) (*image.InspectResponse, error) {
 	self, err := GetOwnContainer(context.Background(), cli)
 	if err != nil {
 		return nil, err
 	}
 
-	image, _, err := cli.ImageInspectWithRaw(context.Background(), self.ImageID)
+	selfImage, err := cli.ImageInspect(context.Background(), self.ImageID)
 	if err != nil {
 		return nil, err
 	}
 
-	return &image, nil
+	return &selfImage, nil
 }

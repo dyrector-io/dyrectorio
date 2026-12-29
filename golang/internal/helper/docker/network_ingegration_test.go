@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/docker/docker/api/types"
+	"github.com/docker/docker/api/types/network"
 	"github.com/docker/docker/client"
 	"github.com/rs/zerolog/log"
 	"github.com/stretchr/testify/assert"
@@ -49,9 +49,8 @@ func (testSuite *DockerNetworkHelperTestSuite) SetupTest() {
 		_, err := testSuite.dockerClient.NetworkCreate(
 			testSuite.ctx,
 			fmt.Sprintf("%s-%s", testSuite.prefix, testSuite.networkNames[i]),
-			types.NetworkCreate{
-				CheckDuplicate: true,
-				Driver:         "bridge",
+			network.CreateOptions{
+				Driver: "bridge",
 			})
 		if err != nil {
 			log.Fatal().Err(err).Send()

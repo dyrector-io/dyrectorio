@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/docker/docker/api/types"
+	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/client"
 
 	"github.com/dyrector-io/dyrectorio/golang/internal/dogger"
@@ -137,13 +137,12 @@ func (de *DockerExecBuilder) WithWorkingDir(workingDir string) *DockerExecBuilde
 
 // Creates the exec command using the configuration given by 'With...' functions.
 func (de *DockerExecBuilder) Create() (Exec, error) {
-	execConfig := types.ExecConfig{
+	execConfig := container.ExecOptions{
 		Privileged:   de.privileged,
 		Tty:          de.tty,
 		AttachStdin:  de.attachStdin,
 		AttachStderr: de.attachStderr,
 		AttachStdout: de.attachStdout,
-		Detach:       de.detach,
 		DetachKeys:   "",
 		Env:          nil,
 		WorkingDir:   de.workingDir,
@@ -160,7 +159,7 @@ func (de *DockerExecBuilder) Create() (Exec, error) {
 		return Exec{}, err
 	}
 
-	execStartCheck := types.ExecStartCheck{
+	execStartCheck := container.ExecStartOptions{
 		Detach: de.detach,
 		Tty:    de.tty,
 	}
@@ -175,7 +174,7 @@ func (de *DockerExecBuilder) Create() (Exec, error) {
 
 type Exec struct {
 	ctx            context.Context
-	execStartCheck types.ExecStartCheck
+	execStartCheck container.ExecStartOptions
 	client         *client.Client
 	ExecID         string
 }

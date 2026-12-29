@@ -3,9 +3,9 @@ package k8s
 import (
 	"context"
 	"fmt"
+	"maps"
 
 	"github.com/rs/zerolog/log"
-	"golang.org/x/exp/maps"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
 

@@ -16,12 +16,12 @@ LDFLAGS := -ldflags "-X '${PACKAGE}/internal/version.BuildTimestamp=${BUILD_TIME
 # default tag is latest for building
 image_version ?= latest
 
-GOAIR=v1.65.3
-GOSEC=v2.27.1
-GOLANGCI=v2.12.2
-GOFUMPT=v0.10.0
+GOAIR=v1.68.0
+GOSEC=v2.30.0
+GOLANGCI=v2.16.0
+GOFUMPT=v0.12.0
 YAMLFMT=v0.21.0
-FIELDALIGN=v0.47.0
+FIELDALIGN=v0.54.0
 
 # support for: linux darwin windows
 GOOS?=linux

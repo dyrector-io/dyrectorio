@@ -9,7 +9,7 @@ import (
 
 	"github.com/dyrector-io/dyrectorio/golang/pkg/dagent/update"
 
-	"github.com/docker/docker/api/types"
+	"github.com/docker/docker/api/types/image"
 	"github.com/docker/docker/client"
 	"github.com/stretchr/testify/assert"
 )
@@ -40,7 +40,7 @@ func TestRewriteInvalid(t *testing.T) {
 		t.Error(err)
 	}
 
-	_, err = cli.ImagePull(context.TODO(), "nginx:totally-invalid-image", types.ImagePullOptions{})
+	_, err = cli.ImagePull(context.TODO(), "nginx:totally-invalid-image", image.PullOptions{})
 
 	assert.ErrorIs(t, update.RewriteUpdateErrors(err), update.ErrUpdateImageNotFound)
 }

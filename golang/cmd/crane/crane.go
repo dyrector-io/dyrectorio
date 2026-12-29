@@ -36,10 +36,9 @@ func main() {
 				Action:  initKey,
 			},
 			{
-				Name:    "health",
-				Aliases: []string{"h"},
-				Usage:   "Get the health of the agent",
-				Action:  getHealth,
+				Name:   "health",
+				Usage:  "Get the health of the agent",
+				Action: getHealth,
 			},
 		},
 	}

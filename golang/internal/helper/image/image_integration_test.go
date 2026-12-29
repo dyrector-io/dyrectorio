@@ -10,8 +10,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/filters"
+	dockerImage "github.com/docker/docker/api/types/image"
 	"github.com/docker/docker/client"
 	"github.com/docker/docker/errdefs"
 	"github.com/docker/docker/pkg/jsonmessage"
@@ -21,7 +21,6 @@ import (
 	"github.com/stretchr/testify/assert"
 
 	"github.com/dyrector-io/dyrectorio/golang/internal/helper/image"
-	imageHelper "github.com/dyrector-io/dyrectorio/golang/internal/helper/image"
 	"github.com/dyrector-io/dyrectorio/golang/pkg/cli"
 )
 
@@ -31,25 +30,25 @@ func TestPullImage(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	images, err := cli.ImageList(context.Background(), types.ImageListOptions{
+	images, err := cli.ImageList(context.Background(), dockerImage.ListOptions{
 		Filters: filters.NewArgs(filters.KeyValuePair{Key: "reference", Value: "ghcr.io/dyrector-io/mirror/nginx"}),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	for _, image := range images {
-		cli.ImageRemove(context.Background(), image.ID, types.ImageRemoveOptions{
+	for _, img := range images {
+		cli.ImageRemove(context.Background(), img.ID, dockerImage.RemoveOptions{
 			Force: true,
 		})
 	}
 
-	err = imageHelper.Pull(context.Background(), cli, nil, nginxImage, "")
+	err = image.Pull(context.Background(), cli, nil, nginxImage, "")
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	images, err = cli.ImageList(context.Background(), types.ImageListOptions{
+	images, err = cli.ImageList(context.Background(), dockerImage.ListOptions{
 		Filters: filters.NewArgs(filters.KeyValuePair{Key: "reference", Value: "ghcr.io/dyrector-io/mirror/nginx"}),
 	})
 	if err != nil {
@@ -114,13 +113,13 @@ func TestPrettyPullFullQualifiedInvalidImage(t *testing.T) {
 
 // Define a mockImageClient struct that implements the necessary methods.
 type mockImageClient struct {
-	insp       types.ImageInspect
+	insp       dockerImage.InspectResponse
 	inspectErr error
 	client.APIClient
 }
 
-func (m *mockImageClient) ImageInspectWithRaw(ctx context.Context, ref string) (types.ImageInspect, []byte, error) {
-	return m.insp, nil, m.inspectErr
+func (m *mockImageClient) ImageInspect(ctx context.Context, ref string, _ ...client.ImageInspectOption) (dockerImage.InspectResponse, error) {
+	return m.insp, m.inspectErr
 }
 
 func TestCheckRemote_Mismatch(t *testing.T) {
@@ -130,7 +129,7 @@ func TestCheckRemote_Mismatch(t *testing.T) {
 	}
 
 	err = image.CheckRemote(context.Background(), image.RemoteCheck{
-		Client:          &mockImageClient{insp: types.ImageInspect{}},
+		Client:          &mockImageClient{insp: dockerImage.InspectResponse{}},
 		DistributionRef: ref,
 	})
 
@@ -144,7 +143,7 @@ func TestCheckRemote_NotFound(t *testing.T) {
 	}
 
 	err = image.CheckRemote(context.Background(), image.RemoteCheck{
-		Client:          &mockImageClient{insp: types.ImageInspect{}, inspectErr: errdefs.NotFound(fmt.Errorf("test not found error"))},
+		Client:          &mockImageClient{insp: dockerImage.InspectResponse{}, inspectErr: errdefs.NotFound(fmt.Errorf("test not found error"))},
 		DistributionRef: ref,
 	})
 
@@ -172,7 +171,7 @@ func TestShouldUseLocalImage_LocalPref(t *testing.T) {
 		t.Fatal(err)
 	}
 	useLocal, err := image.ShouldUseLocalImage(context.Background(), &mockImageClient{
-		insp: types.ImageInspect{ID: digest},
+		insp: dockerImage.InspectResponse{ID: digest},
 	}, img, "", true)
 	assert.True(t, useLocal, "mocked local is matching with the remote, should choose local")
 }
@@ -191,7 +190,7 @@ func TestShouldUseLocalImage_RemotePref(t *testing.T) {
 	digest = fmt.Sprintf("%s%s", digest[:len(digest)-1], string([]byte(digest)[len(digest)-1]+1))
 
 	useLocal, err := image.ShouldUseLocalImage(context.Background(), &mockImageClient{
-		insp: types.ImageInspect{
+		insp: dockerImage.InspectResponse{
 			ID: digest,
 		},
 	}, img, "", false)

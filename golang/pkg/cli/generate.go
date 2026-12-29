@@ -15,7 +15,7 @@ const (
 func GetGenerateCommand() *ucli.Command {
 	return &ucli.Command{
 		Name:        GenerateCommand,
-		Aliases:     []string{"g", "gen", "generate"},
+		Aliases:     []string{"g", "gen"},
 		Action:      ucli.ShowSubcommandHelp,
 		Usage:       "dyo gen <component> <..options..>",
 		UsageText:   "dyo gen <component> help to discover possibilities",

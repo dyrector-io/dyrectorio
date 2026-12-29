@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/AlekSi/pointer"
-	dockerTypes "github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
 	"github.com/iancoleman/strcase"
 	"github.com/rs/zerolog/log"
@@ -431,7 +430,7 @@ func mapVolumeLinks(in []*agent.VolumeLink) []v1.VolumeLink {
 	return volumeLinks
 }
 
-func MapContainerState(it *dockerTypes.Container, prefix string) *common.ContainerStateItem {
+func MapContainerState(it *container.Summary, prefix string) *common.ContainerStateItem {
 	if it == nil {
 		return nil
 	}
@@ -471,7 +470,7 @@ func MapContainerState(it *dockerTypes.Container, prefix string) *common.Contain
 	}
 }
 
-func MapContainerStateList(in []dockerTypes.Container, prefix string) []*common.ContainerStateItem {
+func MapContainerStateList(in []container.Summary, prefix string) []*common.ContainerStateItem {
 	list := []*common.ContainerStateItem{}
 
 	for i := range in {
@@ -482,7 +481,7 @@ func MapContainerStateList(in []dockerTypes.Container, prefix string) []*common.
 	return list
 }
 
-func mapContainerPorts(in *[]dockerTypes.Port) []*common.ContainerStateItemPort {
+func mapContainerPorts(in *[]container.Port) []*common.ContainerStateItemPort {
 	ports := []*common.ContainerStateItemPort{}
 
 	for i := range *in {
